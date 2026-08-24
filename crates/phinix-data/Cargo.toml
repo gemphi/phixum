@@ -1,0 +1,12 @@
+[package]
+name = "phixum-data"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+phixum-model = { path = "../phixum-model" }
+ordered-float = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+

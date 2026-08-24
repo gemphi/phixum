@@ -1,0 +1,12 @@
+[package]
+name = "phixum-risk"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+phixum-network = { path = "../phixum-network" }
+serde = { workspace = true }
+arc-swap = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }

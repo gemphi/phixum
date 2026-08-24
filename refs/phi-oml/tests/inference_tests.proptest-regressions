@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3458f619e847d478bb1474475a625ef8e120e66d3f559c3c7e6132488756f922 # shrinks to value = MultiArray { data: [1.7471087702208471e218], shape: [1] }

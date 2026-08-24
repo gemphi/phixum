@@ -1,0 +1,12 @@
+[package]
+name = "phixum-backtest"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+phixum-common = { path = "../phixum-common" }
+phixum-model = { path = "../phixum-model" }
+phixum-portfolio = { path = "../phixum-portfolio" }
+serde = { workspace = true }
+thiserror = { workspace = true }

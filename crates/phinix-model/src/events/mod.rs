@@ -1,0 +1,15 @@
+//! Event types for the trading system.
+//!
+//! This module contains event types that flow through the system including
+//! FillEvent, MarketDataTick, and related event types.
+
+pub mod order_side;
+pub mod fill_event;
+pub mod market_data_tick;
+pub mod quote_update;
+
+// Re-export key types for convenience
+pub use order_side::OrderSide;
+pub use fill_event::FillEvent;
+pub use market_data_tick::MarketDataTick;
+pub use quote_update::QuoteUpdate;

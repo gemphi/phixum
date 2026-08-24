@@ -1,0 +1,87 @@
+# Default values for phixum trading engine
+
+replicaCount: 2
+
+image:
+  repository: phixum
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  fsGroup: 1000
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  readOnlyRootFilesystem: true
+
+service:
+  type: ClusterIP
+  grpcPort: 50051
+  metricsPort: 9090
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts: []
+  tls: []
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 1000m
+    memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+nodeSelector:
+  workload: trading
+
+tolerations: []
+
+affinity: {}
+
+# Secrets (base64 encoded or use external secret management)
+secrets:
+  deribit:
+    apiKey: ""
+    apiSecret: ""
+  database:
+    url: ""
+
+# Configuration matching default.toml structure
+config:
+  trading:
+    enabled: true
+    symbols: ["BTC-USD", "ETH-USD"]
+    max_positions: 100
+  risk:
+    max_delta: 100000.0
+    max_vega: 50000.0
+    max_notional: 1000000.0
+    initial_collateral_usd: 1000000.0
+  grpc:
+    listen_addr: "0.0.0.0:50051"
+  metrics:
+    prometheus_port: 9090
+  persistence:
+    enabled: true
+    connection_pool_size: 10

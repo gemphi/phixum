@@ -1,0 +1,10 @@
+[package]
+name = "phixum-portfolio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+phixum-model = { path = "../phixum-model" }
+serde = { workspace = true }
+thiserror = { workspace = true }

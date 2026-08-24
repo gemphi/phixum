@@ -1,0 +1,9 @@
+[package]
+name = "phixum-analysis"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+serde = { workspace = true }
+thiserror = { workspace = true }

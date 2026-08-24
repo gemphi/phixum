@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "phixum.fullname" . }}-config
+  labels:
+    {{- include "phixum.labels" . | nindent 4 }}
+data:
+  default.toml: |
+    [trading]
+    enabled = {{ .Values.config.trading.enabled }}
+    symbols = {{ .Values.config.trading.symbols | toJson }}
+    max_positions = {{ .Values.config.trading.max_positions }}
+
+    [risk]
+    max_delta = {{ .Values.config.risk.max_delta }}
+    max_vega = {{ .Values.config.risk.max_vega }}
+    max_notional = {{ .Values.config.risk.max_notional }}
+    initial_collateral_usd = {{ .Values.config.risk.initial_collateral_usd }}
+
+    [grpc]
+    listen_addr = "{{ .Values.config.grpc.listen_addr }}"
+
+    [metrics]
+    prometheus_port = {{ .Values.config.metrics.prometheus_port }}
+
+    [persistence]
+    enabled = {{ .Values.config.persistence.enabled }}
+    connection_pool_size = {{ .Values.config.persistence.connection_pool_size }}

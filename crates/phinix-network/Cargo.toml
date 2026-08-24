@@ -1,0 +1,16 @@
+[package]
+name = "phixum-network"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+serde = { workspace = true }
+tokio = { workspace = true }
+crossbeam-channel = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = "0.1"
+arc-swap = "1.7"
+uuid = { workspace = true }
+chrono = { workspace = true }

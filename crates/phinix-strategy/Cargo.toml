@@ -1,0 +1,16 @@
+[package]
+name = "phixum-strategy"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+phixum-pricing = { path = "../phixum-pricing" }
+phixum-network = { path = "../phixum-network" }
+phixum-risk = { path = "../phixum-risk" }
+serde = { workspace = true }
+chrono = { workspace = true }
+tokio = { workspace = true }
+rayon = { workspace = true }
+crossbeam-channel = { workspace = true }
+anyhow = { workspace = true }

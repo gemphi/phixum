@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc fa729010251dcbaeadff0b06aebf8e099d3f845ff86f1f8c8e02fe0a76ba1fa8 # shrinks to point_velocity = Vec2(0.0, 0.0), jitter_signal = Vec2(-787246500000.0, 0.0), temporal_decay = 0.0

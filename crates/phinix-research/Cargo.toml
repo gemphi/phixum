@@ -1,0 +1,23 @@
+[package]
+name = "phixum-research"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "phixum-research"
+path = "src/main.rs"
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+phixum-pricing = { path = "../phixum-pricing" }
+phixum-strategy = { path = "../phixum-strategy" }
+phixum-risk = { path = "../phixum-risk" }
+phixum-network = { path = "../phixum-network" }
+phixum-ml = { path = "../phixum-ml" }
+arc-swap = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+
+

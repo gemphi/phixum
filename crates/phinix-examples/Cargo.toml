@@ -1,0 +1,81 @@
+[package]
+name = "phixum-examples"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+phixum-common = { path = "../phixum-common" }
+phixum-model = { path = "../phixum-model" }
+phixum-pricing = { path = "../phixum-pricing" }
+phixum-indicators = { path = "../phixum-indicators" }
+phixum-analysis = { path = "../phixum-analysis" }
+phixum-portfolio = { path = "../phixum-portfolio" }
+phixum-data = { path = "../phixum-data" }
+phixum-backtest = { path = "../phixum-backtest" }
+phixum-trading = { path = "../phixum-trading" }
+phixum-adapters = { path = "../phixum-adapters" }
+phixum-risk = { path = "../phixum-risk" }
+phixum-execution = { path = "../phixum-execution" }
+phixum-network = { path = "../phixum-network" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[[bin]]
+name = "example_01_load_bars"
+path = "src/bin/example_01_load_bars.rs"
+
+[[bin]]
+name = "example_02_clock_timer"
+path = "src/bin/example_02_clock_timer.rs"
+
+[[bin]]
+name = "example_03_bar_aggregation"
+path = "src/bin/example_03_bar_aggregation.rs"
+
+[[bin]]
+name = "example_04_using_portfolio"
+path = "src/bin/example_04_using_portfolio.rs"
+
+[[bin]]
+name = "example_05_using_indicators"
+path = "src/bin/example_05_using_indicators.rs"
+
+[[bin]]
+name = "example_06_cascaded_indicators"
+path = "src/bin/example_06_cascaded_indicators.rs"
+
+[[bin]]
+name = "example_07_orderbook_imbalance"
+path = "src/bin/example_07_orderbook_imbalance.rs"
+
+[[bin]]
+name = "example_08_crypto_ema_cross"
+path = "src/bin/example_08_crypto_ema_cross.rs"
+
+[[bin]]
+name = "example_09_fx_market_maker"
+path = "src/bin/example_09_fx_market_maker.rs"
+
+[[bin]]
+name = "example_10_options_delta_hedge"
+path = "src/bin/example_10_options_delta_hedge.rs"
+
+[[bin]]
+name = "example_11_hyperliquid_twap"
+path = "src/bin/example_11_hyperliquid_twap.rs"
+
+[[bin]]
+name = "example_12_polymarket_quoter"
+path = "src/bin/example_12_polymarket_quoter.rs"
+
+[[bin]]
+name = "example_13_var_tail_risk"
+path = "src/bin/example_13_var_tail_risk.rs"
+
+[[bin]]
+name = "example_14_bitmex_grid_market_maker"
+path = "src/bin/example_14_bitmex_grid_market_maker.rs"

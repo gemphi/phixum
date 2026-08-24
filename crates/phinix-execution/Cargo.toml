@@ -1,0 +1,18 @@
+[package]
+name = "phixum-execution"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+phixum-network = { path = "../phixum-network" }
+phixum-risk = { path = "../phixum-risk" }
+serde = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
+smallvec = "1.13"
+chrono = { workspace = true }
+ordered-float = { workspace = true }
+async-trait = { workspace = true }
+tracing = { workspace = true }

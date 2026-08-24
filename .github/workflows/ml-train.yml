@@ -1,0 +1,140 @@
+name: ML Training Pipeline
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'  # Monday 02:00 UTC
+  workflow_dispatch:
+
+env:
+  AWS_REGION: eu-west-1
+
+jobs:
+  train-and-evaluate:
+    name: Train and Evaluate Model
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup database connection
+        run: |
+          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name phixum-staging
+          kubectl port-forward svc/phixum-postgres 5432:5432 &
+          sleep 5
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libssl-dev libpq-dev
+
+      - name: Build phixum-research
+        run: cargo build --release --bin phixum-research
+
+      - name: Pull training data
+        env:
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+        run: |
+          cargo run --release --bin phixum-research -- pull-fills \
+            --days 30 \
+            --output data/training_data.parquet
+
+      - name: Train model
+        run: |
+          cargo run --release --bin phixum-research -- train \
+            --input data/training_data.parquet \
+            --model-output models/candidate_model.pkl \
+            --params-output models/candidate_params.json
+
+      - name: Evaluate model
+        id: evaluate
+        run: |
+          OUTPUT=$(cargo run --release --bin phixum-research -- evaluate \
+            --model models/candidate_model.pkl \
+            --params models/candidate_params.json \
+            --test-data data/training_data.parquet)
+          echo "evaluation_output=$OUTPUT" >> $GITHUB_OUTPUT
+
+          # Extract Sharpe ratio from output
+          SHARPE=$(echo "$OUTPUT" | grep -oP 'Sharpe: \K[0-9.]+')
+          echo "sharpe=$SHARPE" >> $GITHUB_OUTPUT
+
+      - name: Compare with current model
+        id: compare
+        run: |
+          # Download current model metrics from S3
+          aws s3 cp s3://phixum-model-registry-staging/production/metrics.json current_metrics.json || echo '{"sharpe": 0}' > current_metrics.json
+
+          CURRENT_SHARPE=$(cat current_metrics.json | jq -r '.sharpe // 0')
+          NEW_SHARPE=${{ steps.evaluate.outputs.sharpe }}
+
+          # Calculate improvement
+          IMPROVEMENT=$(echo "scale=4; (($NEW_SHARPE - $CURRENT_SHARPE) / $CURRENT_SHARPE) * 100" | bc)
+          echo "improvement=$IMPROVEMENT" >> $GITHUB_OUTPUT
+          echo "current_sharpe=$CURRENT_SHARPE" >> $GITHUB_OUTPUT
+          echo "new_sharpe=$NEW_SHARPE" >> $GITHUB_OUTPUT
+
+      - name: Promote if Sharpe improves > 5%
+        if: ${{ steps.compare.outputs.improvement > 5 }}
+        run: |
+          cargo run --release --bin phixum-research -- promote \
+            --env staging \
+            --model models/candidate_model.pkl \
+            --params models/candidate_params.json
+
+          # Upload to S3 model registry
+          aws s3 cp models/candidate_model.pkl s3://phixum-model-registry-staging/candidate/
+          aws s3 cp models/candidate_params.json s3://phixum-model-registry-staging/candidate/
+
+          # Create promotion record
+          cat > promotion_record.json <<EOF
+          {
+            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "previous_sharpe": ${{ steps.compare.outputs.current_sharpe }},
+            "new_sharpe": ${{ steps.compare.outputs.new_sharpe }},
+            "improvement_percent": ${{ steps.compare.outputs.improvement }},
+            "model_path": "s3://phixum-model-registry-staging/candidate/candidate_model.pkl",
+            "params_path": "s3://phixum-model-registry-staging/candidate/candidate_params.json"
+          }
+          EOF
+          aws s3 cp promotion_record.json s3://phixum-model-registry-staging/promotions/
+
+      - name: Create issue if improvement > 5%
+        if: ${{ steps.compare.outputs.improvement > 5 }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🚀 ML Model Improvement: +${{ steps.compare.outputs.improvement }}% Sharpe`,
+              body: `A new ML model has been trained and promoted to staging.
+
+              **Improvement:** ${{ steps.compare.outputs.improvement }}%
+              **Previous Sharpe:** ${{ steps.compare.outputs.current_sharpe }}
+              **New Sharpe:** ${{ steps.compare.outputs.new_sharpe }}
+
+              The model has been automatically promoted to the staging environment.
+              Review the metrics and consider promoting to production.`,
+              labels: ['ml-training', 'model-promotion', 'staging']
+            })
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-training-results
+          path: |
+            models/
+            promotion_record.json
+        if: always()

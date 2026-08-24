@@ -1,0 +1,14 @@
+[package]
+name = "phixum-trading"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-core = { path = "../phixum-core" }
+phixum-common = { path = "../phixum-common" }
+phixum-model = { path = "../phixum-model" }
+phixum-portfolio = { path = "../phixum-portfolio" }
+phixum-execution = { path = "../phixum-execution" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }

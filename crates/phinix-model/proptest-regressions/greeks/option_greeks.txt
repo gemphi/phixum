@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 516e07dd5cf82ae9b7a4e6a1c476bd4fea3d03d41fb410cea952e17ca9435a56 # shrinks to delta = 0.0, gamma = 0.0, vega = NaN, theta = 0.0, rho = 0.0, scalar = 9688391235165.256
+cc fa3ce53e72264f917d3f7407f67a53a72417eafb952ee991a5a1aee39fcbf460 # shrinks to delta1 = 0.0, gamma1 = 0.0, vega1 = 0.0, theta1 = 0.0, rho1 = 0.0, delta2 = 0.0, gamma2 = 0.0, vega2 = 0.0, theta2 = NaN, rho2 = 0.0

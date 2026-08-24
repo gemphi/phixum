@@ -1,0 +1,12 @@
+[package]
+name = "phixum-persistence"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }

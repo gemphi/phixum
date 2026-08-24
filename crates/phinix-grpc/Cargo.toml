@@ -1,0 +1,10 @@
+[package]
+name = "phixum-grpc"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }

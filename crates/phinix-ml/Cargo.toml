@@ -1,0 +1,11 @@
+[package]
+name = "phixum-ml"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+phixum-model = { path = "../phixum-model" }
+phixum-persistence = { path = "../phixum-persistence" }
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
