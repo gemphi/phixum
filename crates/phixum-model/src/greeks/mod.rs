@@ -8,6 +8,7 @@ pub mod greeks_data;
 pub mod has_greeks;
 pub mod option_greeks;
 pub mod portfolio_greeks;
+pub mod tensor_greeks;
 
 // Re-export key types for convenience
 pub use black_scholes_result::BlackScholesGreeksResult;
@@ -15,3 +16,4 @@ pub use greeks_data::{GreeksData, GreeksDataParams};
 pub use has_greeks::HasGreeks;
 pub use option_greeks::OptionGreekValues;
 pub use portfolio_greeks::PortfolioGreeks;
+pub use tensor_greeks::TensorGreeks;

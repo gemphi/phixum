@@ -1,8 +1,12 @@
 //! Volatility surface interpolation
 //!
-//! Provides bilinear interpolation for implied volatility across strike and expiry.
+//! Provides bilinear interpolation and continuous differentiable tensor manifolds for implied volatility.
 
-// Volatility surface interpolation module
+pub mod arbitrage_free;
+pub mod manifold;
+
+pub use arbitrage_free::ArbitrageViolation;
+pub use manifold::{ManifoldPoint, TensorVolSurface};
 
 /// A point on the volatility surface
 #[derive(Debug, Clone, Copy, PartialEq)]
