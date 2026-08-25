@@ -8,7 +8,13 @@ title: Quick Start
 
 Get phixum running and execute your first backtest in under 5 minutes.
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## 1. Start the Node
+
+<Tabs>
+  <TabItem value="binary" label="Binary" default>
 
 ```bash
 # Run with default configuration
@@ -17,6 +23,28 @@ Get phixum running and execute your first backtest in under 5 minutes.
 # Or with custom config
 ./target/release/phixum-node --config config/production.toml
 ```
+
+  </TabItem>
+  <TabItem value="docker" label="Docker">
+
+```bash
+# Run official Phixum node container
+docker run -d --name phixum-node \
+  -p 50051:50051 \
+  -v $(pwd)/config:/etc/phixum \
+  ghcr.io/gemphi/phixum:latest
+```
+
+  </TabItem>
+  <TabItem value="cargo" label="Cargo">
+
+```bash
+# Run directly from source workspace
+cargo run -p phixum-node --release
+```
+
+  </TabItem>
+</Tabs>
 
 You should see output like:
 ```
