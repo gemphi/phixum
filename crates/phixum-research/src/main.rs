@@ -6,7 +6,7 @@ use phixum_model::{
 };
 use phixum_pricing::{
     black_scholes::{compute_greeks, OptionInputs},
-    black_scholes_greeks, black_scholes_greeks_exact, imply_vol,
+    black_scholes_greeks_exact, imply_vol,
 };
 use phixum_risk::{CollateralResource, RiskGateway, RiskLimits};
 use phixum_strategy::{compute_portfolio_greeks_parallel, QuoteConfig, QuoteEngine};

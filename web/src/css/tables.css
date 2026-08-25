@@ -1,0 +1,102 @@
+/**
+ * Tables: clean industrial style with faint gradient and crisp borders.
+ */
+
+.markdown table,
+table {
+  display: table;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.75rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--phx-border);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.6) 0%, rgba(10, 14, 23, 0.6) 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.markdown thead,
+thead {
+  display: table-header-group;
+  width: 100%;
+}
+
+.markdown thead tr,
+thead tr {
+  display: table-row;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(56, 189, 248, 0.02) 100%);
+  border-bottom: 1px solid var(--phx-border);
+}
+
+.markdown th,
+th {
+  display: table-cell;
+  color: var(--phx-text-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.15rem;
+  border-bottom: 1px solid var(--phx-border);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  text-align: left;
+}
+
+.markdown tbody,
+tbody {
+  display: table-row-group;
+  width: 100%;
+}
+
+.markdown tbody tr,
+tbody tr {
+  display: table-row;
+  width: 100%;
+  background: transparent;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid var(--phx-border-subtle);
+}
+
+.markdown tbody tr:nth-child(even),
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.markdown tbody tr:last-child,
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+.markdown tbody tr:hover,
+tbody tr:hover {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.markdown td,
+td {
+  display: table-cell;
+  padding: 0.75rem 1.15rem;
+  color: var(--phx-text-secondary);
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--phx-border-subtle);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  line-height: 1.6;
+}
+
+.markdown td code,
+td code {
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--phx-accent);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.85em;
+}

@@ -370,28 +370,28 @@ impl DeribitWebSocketClient {
     }
 
     /// Handle an orderbook message.
-    async fn handle_orderbook_message(&mut self, message: Value) -> Result<(), String> {
+    async fn handle_orderbook_message(&mut self, _message: Value) -> Result<(), String> {
         debug!("Received orderbook message");
         // Order book handling would be implemented here
         Ok(())
     }
 
     /// Handle a trades message.
-    async fn handle_trades_message(&mut self, message: Value) -> Result<(), String> {
+    async fn handle_trades_message(&mut self, _message: Value) -> Result<(), String> {
         debug!("Received trades message");
         // Public trades handling would be implemented here
         Ok(())
     }
 
     /// Handle a user order message.
-    async fn handle_user_order_message(&mut self, message: Value) -> Result<(), String> {
+    async fn handle_user_order_message(&mut self, _message: Value) -> Result<(), String> {
         debug!("Received user order message");
         // User order updates handling would be implemented here
         Ok(())
     }
 
     /// Handle a user trades message.
-    async fn handle_user_trades_message(&mut self, message: Value) -> Result<(), String> {
+    async fn handle_user_trades_message(&mut self, _message: Value) -> Result<(), String> {
         debug!("Received user trades message");
         // User trades (fills) handling would be implemented here
         Ok(())

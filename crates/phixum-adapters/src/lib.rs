@@ -3,6 +3,8 @@
 //! Provides unified REST and WebSocket adapter connectors for Binance, Bybit, OKX,
 //! Hyperliquid, Coinbase, Kraken, BitMEX, Interactive Brokers (IBKR), and Polymarket.
 
+#![allow(dead_code)]
+
 pub mod binance;
 pub mod bitmex;
 pub mod bybit;

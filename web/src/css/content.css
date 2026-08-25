@@ -1,0 +1,99 @@
+/**
+ * Content area: main wrapper, doc container, breadcrumbs, markdown.
+ */
+
+.main-wrapper {
+  background: transparent;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+[class*="docPage"] {
+  background: transparent;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+[class*="docMainContainer"],
+.docMainContainer {
+  background: linear-gradient(180deg, var(--phx-surface-3) 0%, rgba(15, 23, 42, 0.2) 30%, rgba(10, 15, 26, 0.06) 65%, rgba(7, 10, 18, 0) 100%);
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  margin: 1rem 0 3.5rem 1.5rem;
+  box-shadow: none;
+  position: relative;
+  z-index: 1;
+  border: none;
+  flex: 1 1 auto;
+}
+
+[class*="docItemContainer"],
+[class*="theme-doc-item-container"],
+.docItemContainer,
+article,
+.theme-doc-markdown,
+[class*="docItemCol"],
+.theme-doc-toc-desktop,
+.theme-doc-toc-mobile {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumbs__item {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--phx-text-dim);
+}
+
+.breadcrumbs__link {
+  color: var(--phx-text-dim);
+  transition: color 0.15s ease;
+}
+
+.breadcrumbs__link:hover {
+  color: var(--phx-text-primary);
+}
+
+/* Markdown */
+.markdown {
+  color: var(--phx-text-secondary);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.markdown h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--phx-text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.markdown h2 {
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--phx-text-primary);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-bottom: none;
+  padding-bottom: 0.5rem;
+}
+
+.markdown h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--phx-text-primary);
+  margin-top: 1.75rem;
+}

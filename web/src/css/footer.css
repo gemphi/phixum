@@ -1,0 +1,9 @@
+/**
+ * Footer.
+ */
+
+.footer {
+  background: linear-gradient(180deg, #0a1020 0%, var(--phx-bg) 100%);
+  border: none;
+  border-top: none;
+}

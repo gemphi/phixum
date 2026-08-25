@@ -8,5 +8,5 @@ pub mod engine;
 pub mod inflight;
 
 pub use commands::TradingCommand;
-pub use engine::{EngineEvent, InMemoryMatchingEngine};
+pub use engine::{EngineEvent, InMemoryMatchingEngine, PriceLevelSnapshot};
 pub use inflight::InflightCommand;

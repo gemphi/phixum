@@ -14,8 +14,7 @@ use phixum_network::{
 };
 
 use super::{
-    DeribitAccountSummary, DeribitConfig, DeribitHttpClient, DeribitInstrument, DeribitOrder,
-    DeribitPosition, DeribitWebSocketClient,
+    DeribitConfig, DeribitHttpClient, DeribitWebSocketClient,
 };
 
 /// Deribit exchange adapter.
@@ -71,6 +70,11 @@ impl DeribitAdapter {
             instruments: HashMap::new(),
             connected: false,
         }
+    }
+
+    /// Returns a reference to the event bus.
+    pub fn event_bus(&self) -> &Arc<EventBus> {
+        &self.event_bus
     }
 
     /// Load instruments for an underlying.
@@ -319,8 +323,8 @@ impl ExchangeAdapter for DeribitAdapter {
     async fn amend_order(
         &mut self,
         client_order_id: &str,
-        new_price: f64,
-        new_qty: f64,
+        _new_price: f64,
+        _new_qty: f64,
     ) -> Result<(), AdapterError> {
         if !self.connected {
             return Err(AdapterError::ConnectionError("Not connected".to_string()));

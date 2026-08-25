@@ -131,7 +131,7 @@ pub async fn run_engine(
                     }
 
                     // Periodically record WAL entry
-                    if quote_count % 100 == 0 {
+                    if quote_count.is_multiple_of(100) {
                         wal.append(WalRecord {
                             kind: "quote".to_string(),
                             payload_json: format!("{{\"inst\":\"{}\",\"bid\":{:.2},\"ask\":{:.2}}}", quote.instrument_id.as_str(), quote.bid, quote.ask),

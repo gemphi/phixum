@@ -63,7 +63,7 @@ impl DeribitHttpClient {
 
         let response = self
             .client
-            .post(&format!("{}/public/auth", self.config.http_url()))
+            .post(format!("{}/public/auth", self.config.http_url()))
             .json(&auth_request)
             .send()
             .await
@@ -316,7 +316,7 @@ impl DeribitHttpClient {
 
         let response = self
             .client
-            .post(&format!("{}/private/cancel", self.config.http_url()))
+            .post(format!("{}/private/cancel", self.config.http_url()))
             .header(
                 "Authorization",
                 format!("Bearer {}", self.get_access_token()),
@@ -374,6 +374,7 @@ struct AuthResponse {
 }
 
 #[derive(Debug, Deserialize)]
+#[allow(dead_code)]
 struct AuthResult {
     access_token: String,
     refresh_token: String,
@@ -393,9 +394,6 @@ mod tests {
     fn test_http_client_creation() {
         let config = DeribitConfig::default();
         let client = DeribitHttpClient::new(config);
-
-        // Test that client can be created
-        // In a real test, you'd need to mock the HTTP client
-        assert!(true); // Placeholder
+        assert_eq!(client.get_access_token(), "");
     }
 }

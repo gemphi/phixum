@@ -1,0 +1,73 @@
+/**
+ * PHIXUM Design Tokens
+ * All theme colors, fonts, and spacing as CSS custom properties.
+ */
+
+:root {
+  /* Brand */
+  --phx-accent: #38bdf8;
+  --phx-accent-dark: #0ea5e9;
+  --phx-accent-darker: #0284c7;
+  --phx-accent-darkest: #0369a1;
+  --phx-accent-light: #7dd3fc;
+  --phx-accent-lighter: #bae6fd;
+  --phx-accent-lightest: #e0f2fe;
+
+  /* Surfaces */
+  --phx-bg: #070a12;
+  --phx-bg-gradient-start: #06080e;
+  --phx-bg-gradient-mid: #090d16;
+  --phx-bg-gradient-end: #06080e;
+  --phx-surface-1: rgba(30, 41, 59, 0.75);
+  --phx-surface-2: rgba(15, 23, 42, 0.9);
+  --phx-surface-3: rgba(22, 32, 54, 0.4);
+
+  /* Text */
+  --phx-text-primary: #f8fafc;
+  --phx-text-secondary: #e2e8f0;
+  --phx-text-muted: #cbd5e1;
+  --phx-text-dim: #94a3b8;
+
+  /* Borders */
+  --phx-border: rgba(255, 255, 255, 0.08);
+  --phx-border-subtle: rgba(255, 255, 255, 0.04);
+  --phx-border-active: rgba(255, 255, 255, 0.1);
+
+  /* Accents */
+  --phx-purple: #c084fc;
+  --phx-green: #4ade80;
+  --phx-amber: #fbbf24;
+  --phx-indigo: #818cf8;
+
+  /* Fonts */
+  --phx-font-base: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --phx-font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+  --phx-code-font-size: 95%;
+
+  /* Docusaurus overrides */
+  --ifm-color-primary: var(--phx-accent);
+  --ifm-color-primary-dark: var(--phx-accent-dark);
+  --ifm-color-primary-darker: var(--phx-accent-darker);
+  --ifm-color-primary-darkest: var(--phx-accent-darkest);
+  --ifm-color-primary-light: var(--phx-accent-light);
+  --ifm-color-primary-lighter: var(--phx-accent-lighter);
+  --ifm-color-primary-lightest: var(--phx-accent-lightest);
+  --ifm-code-font-size: var(--phx-code-font-size);
+  --ifm-background-color: var(--phx-bg);
+  --ifm-navbar-background-color: transparent;
+  --ifm-footer-background-color: var(--phx-bg);
+  --ifm-font-family-base: var(--phx-font-base);
+  --ifm-font-family-monospace: var(--phx-font-mono);
+  --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: var(--phx-accent);
+  --ifm-color-primary-dark: var(--phx-accent-dark);
+  --ifm-color-primary-darker: var(--phx-accent-darker);
+  --ifm-color-primary-darkest: var(--phx-accent-darkest);
+  --ifm-background-color: var(--phx-bg);
+  --ifm-navbar-background-color: transparent;
+  --ifm-footer-background-color: var(--phx-bg);
+  --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.15);
+}

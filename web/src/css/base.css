@@ -1,0 +1,56 @@
+/**
+ * Base styles: scrollbar, body background, global resets.
+ */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--phx-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.25) var(--phx-bg);
+}
+
+/* Hide sidebar scrollbar */
+.theme-doc-sidebar-container,
+.theme-doc-sidebar-menu,
+[class*="sidebar"],
+[class*="sidebar"] * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.theme-doc-sidebar-container::-webkit-scrollbar,
+.theme-doc-sidebar-menu::-webkit-scrollbar,
+[class*="sidebar"]::-webkit-scrollbar,
+[class*="sidebar"] *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+html, body {
+  background: linear-gradient(180deg, var(--phx-bg-gradient-start) 0%, var(--phx-bg-gradient-mid) 50%, var(--phx-bg-gradient-end) 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  color: var(--phx-text-primary);
+  min-height: 100vh;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}

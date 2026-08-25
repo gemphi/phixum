@@ -1,7 +1,7 @@
 //! Common traits and credentials for multi-venue trading adapters.
 
 use async_trait::async_trait;
-use phixum_model::{FillEvent, InstrumentId, MarketDataTick, OrderRequest};
+use phixum_model::{InstrumentId, OrderRequest};
 use serde::{Deserialize, Serialize};
 
 /// API credentials for authenticating with exchange REST / WebSocket endpoints.

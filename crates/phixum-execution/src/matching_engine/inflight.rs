@@ -5,7 +5,6 @@
 
 use std::cmp::Ordering as CmpOrdering;
 use std::collections::BinaryHeap;
-use uuid::Uuid;
 
 use super::commands::TradingCommand;
 
@@ -122,13 +121,10 @@ impl InflightManager {
     /// # Returns
     /// The next ready command, if any
     pub fn next_ready(&mut self, current_time_ns: u64) -> Option<TradingCommand> {
-        while let Some(command) = self.commands.peek() {
+        if let Some(command) = self.commands.peek() {
             if command.is_ready(current_time_ns) {
                 let ready_command = self.commands.pop().unwrap();
                 return Some(ready_command.command);
-            } else {
-                // No more ready commands (heap is ordered by timestamp)
-                break;
             }
         }
         None

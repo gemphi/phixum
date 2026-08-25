@@ -34,4 +34,8 @@ impl ExponentialMovingAverage {
     pub fn value(&self) -> Option<f64> {
         self.current
     }
+
+    pub fn period(&self) -> usize {
+        self.period
+    }
 }

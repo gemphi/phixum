@@ -6,12 +6,11 @@
 
 use serde::{Deserialize, Serialize};
 use smallvec::SmallVec;
-use std::collections::hash_map::DefaultHasher;
 use std::collections::{BTreeMap, HashMap};
-use std::hash::{Hash, Hasher};
+use std::hash::Hash;
 use uuid::Uuid;
 
-use phixum_model::{InstrumentId, OrderSide, OrderStatus, OrderType};
+use phixum_model::{OrderSide, OrderType};
 
 /// Price type for order book levels.
 pub type Price = ordered_float::OrderedFloat<f64>;
@@ -21,6 +20,14 @@ pub type Quantity = f64;
 
 /// Client order ID type.
 pub type ClientOrderId = Uuid;
+
+/// Order book snapshot type: (bids, asks)
+pub type BookSnapshot = (Vec<(Price, Quantity)>, Vec<(Price, Quantity)>);
+
+/// Error returned when an order is not found for cancellation/deletion.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+#[error("Order not found in matching core")]
+pub struct OrderNotFoundError;
 
 /// Book kind (bid or ask).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -226,7 +233,7 @@ impl InMemoryMatchingCore {
                 OrderSide::Buy => {
                     self.bid_limits
                         .entry(price)
-                        .or_insert_with(SmallVec::new)
+                        .or_default()
                         .push(order.clone());
                     self.order_index
                         .insert(order.client_order_id, (BookKind::Bid, price));
@@ -234,7 +241,7 @@ impl InMemoryMatchingCore {
                 OrderSide::Sell => {
                     self.ask_limits
                         .entry(price)
-                        .or_insert_with(SmallVec::new)
+                        .or_default()
                         .push(order.clone());
                     self.order_index
                         .insert(order.client_order_id, (BookKind::Ask, price));
@@ -252,8 +259,8 @@ impl InMemoryMatchingCore {
     ///
     /// # Returns
     /// * `Ok(())` if order was found and deleted
-    /// * `Err(())` if order was not found
-    pub fn delete_order(&mut self, order_id: ClientOrderId) -> Result<(), ()> {
+    /// * `Err(OrderNotFoundError)` if order was not found
+    pub fn delete_order(&mut self, order_id: ClientOrderId) -> Result<(), OrderNotFoundError> {
         if let Some((book_kind, price)) = self.order_index.remove(&order_id) {
             let limits = match book_kind {
                 BookKind::Bid => &mut self.bid_limits,
@@ -269,7 +276,7 @@ impl InMemoryMatchingCore {
 
             Ok(())
         } else {
-            Err(())
+            Err(OrderNotFoundError)
         }
     }
 
@@ -278,7 +285,7 @@ impl InMemoryMatchingCore {
     /// # Returns
     /// Vector of match actions
     pub fn iterate_bids(&mut self) -> Vec<MatchAction> {
-        let mut actions = Vec::new();
+        let actions = Vec::new();
 
         // This would be called when market data updates trigger stop orders
         // or when other matching conditions are met
@@ -292,7 +299,7 @@ impl InMemoryMatchingCore {
     /// # Returns
     /// Vector of match actions
     pub fn iterate_asks(&mut self) -> Vec<MatchAction> {
-        let mut actions = Vec::new();
+        let actions = Vec::new();
 
         // This would be called when market data updates trigger stop orders
         // or when other matching conditions are met
@@ -303,7 +310,7 @@ impl InMemoryMatchingCore {
 
     /// Get the best bid price.
     pub fn best_bid(&self) -> Option<Price> {
-        self.bid_limits.keys().rev().next().copied()
+        self.bid_limits.keys().next_back().copied()
     }
 
     /// Get the best ask price.
@@ -356,7 +363,7 @@ impl InMemoryMatchingCore {
     ///
     /// # Returns
     /// Tuple of (bids, asks) where each is a vector of (price, quantity) pairs
-    pub fn book_snapshot(&self, depth: usize) -> (Vec<(Price, Quantity)>, Vec<(Price, Quantity)>) {
+    pub fn book_snapshot(&self, depth: usize) -> BookSnapshot {
         let mut bids = Vec::new();
         let mut asks = Vec::new();
 
@@ -455,7 +462,7 @@ impl InMemoryMatchingCore {
                 let mut qty_to_fill = remaining_qty;
 
                 while qty_to_fill > 0.0 {
-                    if let Some((&best_bid, bid_orders)) = self.bid_limits.iter_mut().rev().next() {
+                    if let Some((&best_bid, bid_orders)) = self.bid_limits.iter_mut().next_back() {
                         let mut orders_to_remove = Vec::new();
 
                         for (i, bid_order) in bid_orders.iter_mut().enumerate() {
@@ -552,7 +559,7 @@ impl InMemoryMatchingCore {
 
         while remaining_qty > 0.0 {
             let best_price = match book_side {
-                BookKind::Bid => limits.keys().rev().next().copied(),
+                BookKind::Bid => limits.keys().next_back().copied(),
                 BookKind::Ask => limits.keys().next().copied(),
             };
 

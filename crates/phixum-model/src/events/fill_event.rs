@@ -42,29 +42,54 @@ pub struct FillEvent {
     pub greeks_snapshot: GreeksData,
 }
 
+/// Parameters for creating a FillEvent.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FillParams {
+    pub ts_ns: i64,
+    pub instrument_id: InstrumentId,
+    pub side: OrderSide,
+    pub quantity: f64,
+    pub price: f64,
+    pub fee: f64,
+    pub client_order_id: uuid::Uuid,
+    pub exchange_order_id: Option<String>,
+    pub greeks_snapshot: GreeksData,
+}
+
 impl FillEvent {
-    /// Create a new FillEvent
-    pub fn new(
-        ts_ns: i64,
+    /// Create a new FillEvent from FillParams.
+    pub fn from_params(p: FillParams) -> Self {
+        Self {
+            ts_ns: p.ts_ns,
+            instrument_id: p.instrument_id,
+            side: p.side,
+            quantity: p.quantity,
+            price: p.price,
+            fee: p.fee,
+            client_order_id: p.client_order_id,
+            exchange_order_id: p.exchange_order_id,
+            greeks_snapshot: p.greeks_snapshot,
+        }
+    }
+
+    /// Create a new simple FillEvent.
+    pub fn simple(
         instrument_id: InstrumentId,
         side: OrderSide,
         quantity: f64,
         price: f64,
-        fee: f64,
         client_order_id: uuid::Uuid,
-        exchange_order_id: Option<String>,
-        greeks_snapshot: GreeksData,
     ) -> Self {
         Self {
-            ts_ns,
+            ts_ns: 0,
             instrument_id,
             side,
             quantity,
             price,
-            fee,
+            fee: 0.0,
             client_order_id,
-            exchange_order_id,
-            greeks_snapshot,
+            exchange_order_id: None,
+            greeks_snapshot: GreeksData::default(),
         }
     }
 

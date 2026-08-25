@@ -1,0 +1,48 @@
+/**
+ * UI components: tabs and admonitions.
+ */
+
+.tabs {
+  border: none;
+  border-bottom: 1px solid var(--phx-border-active);
+  background: transparent;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.tabs__item {
+  color: var(--phx-text-dim);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 10px 10px 0 0;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.tabs__item:hover {
+  color: var(--phx-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tabs__item--active {
+  color: var(--phx-accent);
+  border-bottom: 2px solid var(--phx-accent);
+  background: linear-gradient(180deg, var(--phx-surface-1) 0%, var(--phx-surface-2) 100%);
+  font-weight: 750;
+}
+
+/* Admonitions */
+.alert,
+.admonition {
+  background: linear-gradient(180deg, var(--phx-surface-1) 0%, var(--phx-surface-2) 100%);
+  border: 1px solid var(--phx-border-subtle);
+  border-left: 3px solid var(--phx-accent);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  color: var(--phx-text-secondary);
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+}

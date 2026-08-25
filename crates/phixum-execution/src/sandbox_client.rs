@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use tracing::{debug, info};
 
+use super::matching_engine::PriceLevelSnapshot;
 use super::{InMemoryMatchingEngine, LatencyModel, StaticLatencyModel};
 use phixum_model::{CryptoOption, InstrumentId, OrderRequest};
 use phixum_network::{
@@ -84,7 +85,7 @@ impl SandboxExecutionClient {
         let underlying = instrument.underlying.clone();
         self.instruments
             .entry(underlying)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(instrument);
     }
 
@@ -98,7 +99,7 @@ impl SandboxExecutionClient {
     fn get_engine(&mut self, instrument_id: &InstrumentId) -> &mut InMemoryMatchingEngine {
         let latency_model =
             Some(Box::new(StaticLatencyModel::realistic()) as Box<dyn LatencyModel>);
-        let (_tx, rx) = tokio::sync::mpsc::unbounded_channel();
+        let (_tx, _rx) = tokio::sync::mpsc::unbounded_channel();
 
         self.engines
             .entry(instrument_id.clone())
@@ -113,7 +114,7 @@ impl SandboxExecutionClient {
         debug!("Simulating market data: {:?}", tick);
 
         // Process the tick in the appropriate engine
-        if let Some(engine) = self.engines.get_mut(&tick.instrument_id) {
+        if let Some(_engine) = self.engines.get_mut(&tick.instrument_id) {
             // This would normally come from the event bus
             // For simulation, we're calling it directly
         }
@@ -122,7 +123,7 @@ impl SandboxExecutionClient {
         let _ = self.event_bus.publish_tick(tick);
     }
 
-    /// Get the order book snapshot.
+    /// Get the order book snapshot for an instrument.
     ///
     /// # Arguments
     /// * `instrument_id` - The instrument ID
@@ -134,7 +135,7 @@ impl SandboxExecutionClient {
         &self,
         instrument_id: &InstrumentId,
         depth: usize,
-    ) -> Option<(Vec<(f64, f64)>, Vec<(f64, f64)>)> {
+    ) -> Option<PriceLevelSnapshot> {
         self.engines
             .get(instrument_id)
             .map(|engine| engine.get_book_snapshot(instrument_id, depth))

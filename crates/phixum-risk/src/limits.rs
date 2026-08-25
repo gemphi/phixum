@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-use phixum_model::{InstrumentId, OrderRequest, OrderSide};
+use phixum_model::InstrumentId;
 
 /// Risk limits configuration.
 ///
@@ -356,7 +356,7 @@ impl PositionTracker {
         let current = self
             .greeks_by_underlying
             .entry(underlying.clone())
-            .or_insert_with(phixum_model::OptionGreekValues::default);
+            .or_default();
         *current = *current + greeks_change;
 
         // Remove zero Greeks to keep the map clean

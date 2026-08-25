@@ -3,14 +3,10 @@
 //! This module implements the risk gateway that validates all orders
 //! against risk limits before they are submitted to the exchange.
 
-use std::sync::Arc;
-use tracing::{debug, error, warn};
+use tracing::{debug, warn};
 
-use phixum_model::{
-    CryptoOption, InstrumentId, OptionGreekValues, OrderRequest, OrderSide, OrderType,
-    PortfolioGreeks,
-};
-use phixum_network::{InfallibleMutex, InfallibleRwLock, SharedGreeks};
+use phixum_model::{InstrumentId, OptionGreekValues, OrderRequest, OrderSide, OrderType};
+use phixum_network::{InfallibleMutex, SharedGreeks};
 
 use super::{CollateralResource, PositionTracker, RiskLimits, RiskRejection};
 
@@ -421,7 +417,7 @@ impl RiskGateway {
 mod tests {
     use super::*;
     use arc_swap::ArcSwap;
-    use phixum_model::OptionGreekValues;
+    use phixum_model::{OptionGreekValues, PortfolioGreeks};
 
     fn create_test_order() -> OrderRequest {
         OrderRequest {
@@ -486,9 +482,11 @@ mod tests {
     }
 
     #[test]
-    fn test_notional_limit_breach() {
-        let mut limits = RiskLimits::default();
-        limits.max_notional_per_order = 500.0; // Lower than order notional
+    fn test_order_rejection_notional() {
+        let limits = RiskLimits {
+            max_notional_per_order: 500.0, // Lower than order notional
+            ..Default::default()
+        };
 
         let shared_greeks = ArcSwap::from_pointee(PortfolioGreeks {
             greeks: OptionGreekValues::default(),

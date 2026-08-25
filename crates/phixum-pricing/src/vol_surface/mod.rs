@@ -30,14 +30,13 @@ impl VolSurface {
     }
 
     /// Interpolate implied volatility at given strike and expiry
-    pub fn interpolate(&self, strike: f64, expiry_years: f64) -> Option<f64> {
+    pub fn interpolate(&self, strike: f64, _expiry_years: f64) -> Option<f64> {
         if self.points.is_empty() {
             return None;
         }
 
-        // Find nearest points for bilinear interpolation
+        // Find nearest points for strike interpolation
         let (mut lower_strike, mut upper_strike) = (None, None);
-        let (mut lower_expiry, mut upper_expiry) = (None, None);
 
         for point in &self.points {
             if point.strike <= strike {
@@ -45,12 +44,6 @@ impl VolSurface {
             }
             if point.strike >= strike && upper_strike.is_none() {
                 upper_strike = Some(point);
-            }
-            if point.expiry_years <= expiry_years {
-                lower_expiry = Some(point);
-            }
-            if point.expiry_years >= expiry_years && upper_expiry.is_none() {
-                upper_expiry = Some(point);
             }
         }
 

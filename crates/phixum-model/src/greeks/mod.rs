@@ -11,7 +11,7 @@ pub mod portfolio_greeks;
 
 // Re-export key types for convenience
 pub use black_scholes_result::BlackScholesGreeksResult;
-pub use greeks_data::GreeksData;
+pub use greeks_data::{GreeksData, GreeksDataParams};
 pub use has_greeks::HasGreeks;
 pub use option_greeks::OptionGreekValues;
 pub use portfolio_greeks::PortfolioGreeks;

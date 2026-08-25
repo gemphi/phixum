@@ -53,6 +53,14 @@ impl BacktestEngine {
         }
     }
 
+    pub fn latency_model(&self) -> &LatencyModel {
+        &self.latency_model
+    }
+
+    pub fn slippage_model(&self) -> &SlippageModel {
+        &self.slippage_model
+    }
+
     pub fn submit_order(&mut self, order: OrderRequest) {
         self.orders_submitted += 1;
         self.pending_orders.push(order);

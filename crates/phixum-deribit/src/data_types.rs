@@ -135,7 +135,7 @@ impl DeribitInstrument {
             underlying: self.underlying_symbol.clone().unwrap_or_default(),
             option_kind,
             strike_price: self.strike.unwrap(),
-            expiration_ns: self.expiration_timestamp.unwrap() as i64 * 1_000_000,
+            expiration_ns: self.expiration_timestamp.unwrap() * 1_000_000,
             price_precision: self.tick_size.log10().abs() as u8,
         })
     }

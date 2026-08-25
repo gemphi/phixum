@@ -69,7 +69,7 @@ impl OptionChainSlice {
     /// Get all strikes that have both call and put data
     pub fn get_complete_strikes(&self) -> Vec<f64> {
         let mut strikes = Vec::new();
-        for (strike, _) in &self.calls {
+        for strike in self.calls.keys() {
             if self.puts.contains_key(strike) {
                 strikes.push(strike.0);
             }
@@ -83,7 +83,7 @@ impl OptionChainSlice {
         let mut min_diff = f64::INFINITY;
 
         // Check calls
-        for (strike, _) in &self.calls {
+        for strike in self.calls.keys() {
             let diff = (strike.0 - target_price).abs();
             if diff <= min_diff {
                 min_diff = diff;
@@ -92,7 +92,7 @@ impl OptionChainSlice {
         }
 
         // Check puts (might have strikes not in calls)
-        for (strike, _) in &self.puts {
+        for strike in self.puts.keys() {
             let diff = (strike.0 - target_price).abs();
             if diff <= min_diff {
                 min_diff = diff;

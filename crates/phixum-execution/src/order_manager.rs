@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::Mutex;
-use tracing::{debug, error, warn};
+use tracing::{debug, warn};
 
 use phixum_model::{FillEvent, InstrumentId, OrderRequest, OrderSide, OrderStatus, OrderType};
 use phixum_network::{AdapterError, EventBus, ExchangeAdapter, InfallibleMutex, Position};
@@ -373,7 +373,7 @@ impl OrderManager {
         debug!("Handling fill: {:?}", fill);
 
         // Update the order
-        let order = {
+        let _order = {
             let mut orders = self.open_orders.lock();
             if let Some(order) = orders.get_mut(&fill.client_order_id) {
                 let was_filled = order.apply_fill(fill.quantity, fill.price);

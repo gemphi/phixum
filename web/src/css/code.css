@@ -1,0 +1,77 @@
+/**
+ * Code blocks: syntax highlighting, inline code, copy button.
+ */
+
+.theme-code-block {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 1.75rem 0;
+}
+
+.markdown pre,
+pre {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  padding: 1.35rem 1.65rem;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  word-wrap: normal;
+  word-break: normal;
+  max-width: 100%;
+}
+
+.markdown pre code,
+pre code,
+.prism-code {
+  background: transparent;
+  color: var(--phx-text-primary);
+  font-family: var(--phx-font-mono);
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.7;
+  padding: 0;
+  text-shadow: none;
+  border: none;
+  white-space: pre;
+}
+
+/* Syntax tokens */
+.token.plain, .token.text {
+  color: var(--phx-text-primary);
+}
+.token.keyword, .token.operator, .token.builtin {
+  color: var(--phx-accent);
+  font-weight: 700;
+}
+.token.string, .token.attr-value {
+  color: var(--phx-green);
+}
+.token.number, .token.boolean {
+  color: var(--phx-amber);
+}
+.token.function, .token.class-name {
+  color: var(--phx-purple);
+  font-weight: 600;
+}
+.token.comment, .token.prolog, .token.doctype, .token.cdata {
+  color: var(--phx-text-dim);
+  font-style: italic;
+}
+.token.punctuation {
+  color: var(--phx-text-muted);
+}
+
+/* Inline code */
+code:not(pre code) {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.12) 100%);
+  color: var(--phx-text-primary);
+  border: none;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-weight: 600;
+  font-size: 0.9em;
+}

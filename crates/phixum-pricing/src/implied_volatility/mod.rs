@@ -121,7 +121,6 @@ fn imply_vol_brent(
         return None; // Root not bracketed
     }
 
-    let mut c = a;
     let mut fc = fa;
     let mut s = b;
     let mut d = b;
@@ -147,16 +146,15 @@ fn imply_vol_brent(
             return Some(b);
         }
 
-        let mut s_new = b;
-        if fa != fc && fb != fc {
+        let mut s_new = if fa != fc && fb != fc {
             // Inverse quadratic interpolation
-            s_new = a * fb * fc / ((fa - fb) * (fa - fc))
+            a * fb * fc / ((fa - fb) * (fa - fc))
                 + b * fa * fc / ((fb - fa) * (fb - fc))
-                + s * fa * fb / ((fc - fa) * (fc - fb));
+                + s * fa * fb / ((fc - fa) * (fc - fb))
         } else {
             // Secant method
-            s_new = b - fb * (b - a) / (fb - fa);
-        }
+            b - fb * (b - a) / (fb - fa)
+        };
 
         let condition_1 = s_new < (3.0 * a + b) / 4.0 || s_new > b;
         let condition_2 = if d != b {
@@ -217,7 +215,7 @@ pub fn refine_vol_and_greeks(
     time_to_expiry: f64,
     risk_free_rate: f64,
     is_call: bool,
-    initial_guess: f64,
+    _initial_guess: f64,
 ) -> Option<ImpliedVolAndGreeks> {
     let vol = imply_vol(
         market_price,

@@ -57,6 +57,9 @@ pub struct InMemoryMatchingEngine {
     event_tx: mpsc::UnboundedSender<EngineEvent>,
 }
 
+/// Price level snapshot type: (bids, asks) where each element is (price, quantity)
+pub type PriceLevelSnapshot = (Vec<(f64, f64)>, Vec<(f64, f64)>);
+
 impl InMemoryMatchingEngine {
     /// Create a new matching engine.
     pub fn new(
@@ -89,7 +92,7 @@ impl InMemoryMatchingEngine {
         &self,
         instrument_id: &InstrumentId,
         depth: usize,
-    ) -> (Vec<(f64, f64)>, Vec<(f64, f64)>) {
+    ) -> PriceLevelSnapshot {
         self.cores
             .get(instrument_id)
             .map(|core| {
@@ -140,15 +143,18 @@ impl InMemoryMatchingEngine {
                 price,
                 quantity,
                 ts_event,
-            } => self.insert_order(
-                client_order_id,
-                instrument_id,
-                side,
-                order_type,
-                price,
-                quantity,
-                ts_event,
-            ),
+            } => {
+                let order = RestingOrder::new(
+                    client_order_id,
+                    side,
+                    order_type,
+                    price,
+                    quantity,
+                    ts_event,
+                    0,
+                );
+                self.insert_order(&instrument_id, order);
+            }
             TradingCommand::CancelOrder {
                 client_order_id, ..
             } => {
@@ -172,31 +178,13 @@ impl InMemoryMatchingEngine {
         }
     }
 
-    fn insert_order(
-        &mut self,
-        client_order_id: uuid::Uuid,
-        instrument_id: InstrumentId,
-        side: OrderSide,
-        order_type: phixum_model::OrderType,
-        price: Option<f64>,
-        quantity: f64,
-        ts_event: u64,
-    ) {
+    fn insert_order(&mut self, instrument_id: &InstrumentId, order: RestingOrder) {
         let core = self.cores.entry(instrument_id.clone()).or_default();
-        let order = RestingOrder::new(
-            client_order_id,
-            side,
-            order_type,
-            price,
-            quantity,
-            ts_event,
-            0,
-        );
-        let actions = core.add_order(order);
-        self.emit_actions(instrument_id, actions);
+        let actions = core.add_order(order.clone());
+        self.emit_actions(instrument_id.clone(), actions);
         let _ = self.event_tx.send(EngineEvent::OrderAccepted {
-            client_order_id,
-            ts_event,
+            client_order_id: order.client_order_id,
+            ts_event: order.ts_event,
         });
     }
 

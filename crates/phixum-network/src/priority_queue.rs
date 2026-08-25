@@ -177,7 +177,7 @@ impl<T> PriorityQueue<T> {
         while let Some(prioritized) = self.heap.pop() {
             result
                 .entry(prioritized.priority)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(prioritized.item);
         }
 

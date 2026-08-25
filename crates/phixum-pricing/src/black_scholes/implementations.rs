@@ -145,7 +145,7 @@ pub fn compute_greeks(inputs: OptionInputs) -> BlackScholesGreeksResult {
 pub fn black_scholes_greeks(
     s: f64,
     r: f64,
-    b: f64,
+    _b: f64,
     vol: f64,
     is_call: bool,
     k: f64,

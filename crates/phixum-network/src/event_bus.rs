@@ -6,10 +6,9 @@
 
 use crossbeam_channel::{self, Receiver, Sender};
 use serde::{Deserialize, Serialize};
-use std::sync::Arc;
 use tokio::sync::broadcast;
 
-use phixum_model::{FillEvent, InstrumentId, MarketDataTick, OptionChainSlice, PortfolioGreeks};
+use phixum_model::{FillEvent, InstrumentId, PortfolioGreeks};
 
 /// Market data tick event published by exchange adapters.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -83,7 +82,7 @@ impl EventBus {
     /// Create a new EventBus with all channels initialized.
     pub fn new() -> Self {
         // SPSC bounded channel for hot-path market data (capacity 4096 as per requirements)
-        let (tick_tx, tick_rx) = crossbeam_channel::bounded(4096);
+        let (tick_tx, _tick_rx) = crossbeam_channel::bounded(4096);
 
         // Broadcast channels for fan-out events
         let (fill_tx, _) = broadcast::channel(1000);
@@ -102,9 +101,6 @@ impl EventBus {
     ///
     /// This should only be called once as it's an SPSC channel.
     pub fn subscribe_ticks(&self) -> Receiver<TickEvent> {
-        // Note: In a real implementation, we'd need to store the receiver
-        // This is a simplified version - the actual implementation would
-        // store the receiver when creating the EventBus
         panic!("subscribe_ticks must be called during EventBus construction");
     }
 
@@ -122,6 +118,7 @@ impl EventBus {
     }
 
     /// Publish a fill event.
+    #[allow(clippy::result_large_err)]
     pub fn publish_fill(
         &self,
         fill: FillEvent,
@@ -163,13 +160,12 @@ impl Default for EventBus {
 }
 
 /// Builder for EventBus to properly handle the SPSC receiver.
-pub struct EventBusBuilder {
-    tick_rx: Option<Receiver<TickEvent>>,
-}
+#[derive(Default)]
+pub struct EventBusBuilder;
 
 impl EventBusBuilder {
     pub fn new() -> Self {
-        Self { tick_rx: None }
+        Self
     }
 
     /// Build the EventBus and return both the bus and the tick receiver.
@@ -179,19 +175,13 @@ impl EventBusBuilder {
         let (greeks_tx, _) = broadcast::channel(1000);
         let (quote_tx, _) = broadcast::channel(1000);
 
-        let event_bus = EventBus {
+        let bus = EventBus {
             tick_tx,
             fill_tx,
             greeks_tx,
             quote_tx,
         };
 
-        (event_bus, tick_rx)
-    }
-}
-
-impl Default for EventBusBuilder {
-    fn default() -> Self {
-        Self::new()
+        (bus, tick_rx)
     }
 }

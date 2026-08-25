@@ -24,12 +24,11 @@ pub enum CollateralError {
 /// This type represents allocated margin that can only be moved, not copied.
 /// Once consumed, it cannot be used again, preventing double-spending of
 /// collateral at compile time.
+#[non_exhaustive]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CollateralResource {
     /// Amount of collateral in USD
     pub amount_usd: f64,
-    /// Private field to prevent external construction
-    _private: (),
 }
 
 impl CollateralResource {
@@ -48,7 +47,6 @@ impl CollateralResource {
 
         Ok(Self {
             amount_usd,
-            _private: (),
         })
     }
 
@@ -114,7 +112,6 @@ impl CollateralResource {
         let total = self.amount_usd + other.amount_usd;
         Self {
             amount_usd: total,
-            _private: (),
         }
     }
 }

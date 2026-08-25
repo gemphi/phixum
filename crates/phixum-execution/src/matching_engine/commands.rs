@@ -6,9 +6,7 @@
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use phixum_model::{
-    InstrumentId, OrderAmendment, OrderCancellation, OrderSide, OrderStatus, OrderType,
-};
+use phixum_model::{InstrumentId, OrderSide, OrderType};
 
 /// Trading commands that can be sent to the matching engine.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

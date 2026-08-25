@@ -1,21 +1,9 @@
 //! phixum-network - infrastructure primitives: InfallibleMutex, InfallibleRwLock,
 //! PriorityQueue, ExchangeAdapter trait, and EventBus.
 
-use std::cmp::Ordering as CmpOrdering;
-use std::collections::BinaryHeap;
-use std::hash::Hash;
-use std::pin::Pin;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, RwLock};
-use std::task::{Context, Poll};
 
 use arc_swap::ArcSwap;
-use crossbeam_channel::{self, Receiver, Sender};
-use serde::{Deserialize, Serialize};
-use tokio::sync::{broadcast, mpsc};
-use uuid::Uuid;
-
-use phixum_model::{FillEvent, InstrumentId, MarketDataTick, OrderRequest, OrderSide};
 
 pub mod event_bus;
 pub mod exchange_adapter;
@@ -44,7 +32,7 @@ impl<T> InfallibleMutex<T> {
     }
 
     /// Lock the mutex, panicking if poisoned
-    pub fn lock(&self) -> std::sync::MutexGuard<T> {
+    pub fn lock(&self) -> std::sync::MutexGuard<'_, T> {
         self.0
             .lock()
             .expect("infallible: lock cannot be poisoned in correct code")
@@ -62,14 +50,14 @@ impl<T> InfallibleRwLock<T> {
     }
 
     /// Lock for reading, panicking if poisoned
-    pub fn read(&self) -> std::sync::RwLockReadGuard<T> {
+    pub fn read(&self) -> std::sync::RwLockReadGuard<'_, T> {
         self.0
             .read()
             .expect("infallible: lock cannot be poisoned in correct code")
     }
 
     /// Lock for writing, panicking if poisoned
-    pub fn write(&self) -> std::sync::RwLockWriteGuard<T> {
+    pub fn write(&self) -> std::sync::RwLockWriteGuard<'_, T> {
         self.0
             .write()
             .expect("infallible: lock cannot be poisoned in correct code")

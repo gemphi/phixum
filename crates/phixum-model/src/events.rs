@@ -331,7 +331,8 @@ impl QuoteUpdate {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::greeks::{OptionGreekValues, GreeksData};
+    use crate::events::fill_event::FillParams;
+    use crate::greeks::{GreeksData, GreeksDataParams, OptionGreekValues};
     use crate::instruments::{CryptoOption, OptionKind};
 
     #[test]
@@ -359,29 +360,29 @@ mod tests {
         let instrument_id = InstrumentId::new("BTC-25DEC24-50000-C".to_string());
         let client_order_id = uuid::Uuid::new_v4();
         
-        let greeks = GreeksData::new(
-            "BTC-25DEC24-50000-C".to_string(),
-            true,
-            50000.0,
-            0.1,
-            1.0,
-            50000.0,
-            0.8,
-            OptionGreekValues::new(0.5, 0.01, 0.2, -0.05, 0.1),
-            0.6,
-        );
+        let greeks = GreeksData::from_params(GreeksDataParams {
+            instrument_id: "BTC-25DEC24-50000-C".to_string(),
+            is_call: true,
+            strike: 50000.0,
+            expiry_in_years: 0.1,
+            quantity: 1.0,
+            underlying_price: 50000.0,
+            vol: 0.8,
+            greeks: OptionGreekValues::new(0.5, 0.01, 0.2, -0.05, 0.1),
+            itm_prob: 0.6,
+        });
         
-        let fill = FillEvent::new(
-            1734048000000000000,
+        let fill = FillEvent::from_params(FillParams {
+            ts_ns: 1734048000000000000,
             instrument_id,
-            OrderSide::Buy,
-            1.0,
-            50000.0,
-            5.0,
+            side: OrderSide::Buy,
+            quantity: 1.0,
+            price: 50000.0,
+            fee: 5.0,
             client_order_id,
-            Some("exchange_123".to_string()),
-            greeks,
-        );
+            exchange_order_id: Some("exchange_123".to_string()),
+            greeks_snapshot: greeks,
+        });
         
         assert_eq!(fill.notional(), 50000.0);
         assert_eq!(fill.pnl_impact(49000.0), 995.0); // (50000-49000)*1 - 5

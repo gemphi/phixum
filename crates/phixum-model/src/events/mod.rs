@@ -9,7 +9,7 @@ pub mod order_side;
 pub mod quote_update;
 
 // Re-export key types for convenience
-pub use fill_event::FillEvent;
+pub use fill_event::{FillEvent, FillParams};
 pub use market_data_tick::MarketDataTick;
 pub use order_side::OrderSide;
 pub use quote_update::QuoteUpdate;
