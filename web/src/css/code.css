@@ -7,16 +7,19 @@
   border: none;
   box-shadow: none;
   margin: 1.75rem 0;
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .markdown pre,
 pre {
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-  border: none;
-  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, transparent 100%);
+  border: 1px solid var(--phx-border);
+  border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   padding: 1.35rem 1.65rem;
   margin: 0;
+  overflow: hidden;
   overflow-x: auto;
   white-space: pre;
   word-wrap: normal;
@@ -65,11 +68,11 @@ pre code,
   color: var(--phx-text-muted);
 }
 
-/* Inline code */
+/* Inline code: top-to-bottom transparent gradient */
 code:not(pre code) {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.2) 0%, rgba(37, 99, 235, 0.12) 100%);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.2) 0%, transparent 100%);
   color: var(--phx-text-primary);
-  border: none;
+  border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: 6px;
   padding: 0.2rem 0.55rem;
   font-weight: 600;

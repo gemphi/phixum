@@ -18,14 +18,15 @@
 
 [class*="docMainContainer"],
 .docMainContainer {
-  background: linear-gradient(180deg, var(--phx-surface-3) 0%, rgba(15, 23, 42, 0.2) 30%, rgba(10, 15, 26, 0.06) 65%, rgba(7, 10, 18, 0) 100%);
-  border-radius: 28px;
+  background: linear-gradient(180deg, var(--phx-surface-3) 0%, transparent 100%);
+  border: 1px solid var(--phx-border);
+  border-radius: 24px;
+  overflow: hidden;
   padding: 2.5rem 3rem;
   margin: 1rem 0 3.5rem 1.5rem;
   box-shadow: none;
   position: relative;
   z-index: 1;
-  border: none;
   flex: 1 1 auto;
 }
 

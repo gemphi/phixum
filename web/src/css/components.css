@@ -1,43 +1,50 @@
 /**
- * UI components: tabs and admonitions.
+ * UI components: concentric tabs, admonitions, cards, and diagrams.
  */
 
+/* Tabs: concentric radius where R_child = R_parent - padding (12px - 4px = 8px) */
 .tabs {
-  border: none;
-  border-bottom: 1px solid var(--phx-border-active);
-  background: transparent;
-  gap: 0.35rem;
-  margin-bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--phx-border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.45) 0%, transparent 100%);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
 }
 
 .tabs__item {
   color: var(--phx-text-dim);
   border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 10px 10px 0 0;
-  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  padding: 0.5rem 1.15rem;
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   background: transparent;
+  cursor: pointer;
+  user-select: none;
 }
 
 .tabs__item:hover {
   color: var(--phx-text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 100%);
 }
 
 .tabs__item--active {
   color: var(--phx-accent);
-  border-bottom: 2px solid var(--phx-accent);
-  background: linear-gradient(180deg, var(--phx-surface-1) 0%, var(--phx-surface-2) 100%);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, transparent 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   font-weight: 750;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
-/* Admonitions */
+/* Admonitions & Callouts */
 .alert,
 .admonition {
-  background: linear-gradient(180deg, var(--phx-surface-1) 0%, var(--phx-surface-2) 100%);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, transparent 100%);
   border: 1px solid var(--phx-border-subtle);
   border-left: 3px solid var(--phx-accent);
   border-radius: 14px;
@@ -45,4 +52,61 @@
   color: var(--phx-text-secondary);
   padding: 1.25rem 1.5rem;
   margin: 1.75rem 0;
+  overflow: hidden;
+}
+
+.alert--info,
+.admonition-info {
+  border-left-color: var(--phx-accent);
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.15) 0%, transparent 100%);
+}
+
+.alert--warning,
+.admonition-warning {
+  border-left-color: var(--phx-amber);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.15) 0%, transparent 100%);
+}
+
+.alert--success,
+.admonition-success,
+.admonition-tip {
+  border-left-color: var(--phx-green);
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.15) 0%, transparent 100%);
+}
+
+.alert--danger,
+.admonition-danger,
+.admonition-caution {
+  border-left-color: #f43f5e;
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.15) 0%, transparent 100%);
+}
+
+/* Diagrams & Visual Architecture Blocks */
+.mermaid,
+[class*="mermaidContainer"],
+.diagram-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.8) 0%, transparent 100%);
+  border: 1px solid var(--phx-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin: 1.75rem 0;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Card Overrides to prevent white corner bleeding */
+.card,
+[class*="card"] {
+  background: linear-gradient(180deg, var(--phx-surface-1) 0%, transparent 100%);
+  border: 1px solid var(--phx-border);
+  border-radius: 16px;
+  overflow: hidden;
 }
