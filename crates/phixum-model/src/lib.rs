@@ -19,6 +19,7 @@ pub use chain::{OptionChainSlice, OptionStrikeData, StrikeRange};
 pub use events::{FillEvent, MarketDataTick, OrderSide, QuoteUpdate};
 pub use greeks::{
     BlackScholesGreeksResult, GreeksData, HasGreeks, OptionGreekValues, PortfolioGreeks,
+    TensorGreeks,
 };
 pub use instruments::{CryptoOption, InstrumentId, OptionKind};
 pub use orders::{OrderAmendment, OrderCancellation, OrderRequest, OrderStatus, OrderType};

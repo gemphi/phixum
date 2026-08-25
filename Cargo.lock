@@ -1061,7 +1061,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "phixum-adapters"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "phixum-core",
@@ -1077,7 +1077,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-analysis"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "phixum-core",
  "serde",
@@ -1086,7 +1086,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-backtest"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "phixum-common",
  "phixum-core",
@@ -1098,7 +1098,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-common"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "phixum-core",
@@ -1109,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -1120,7 +1120,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-data"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ordered-float",
  "phixum-core",
@@ -1131,7 +1131,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-deribit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1151,7 +1151,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-examples"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "phixum-adapters",
  "phixum-analysis",
@@ -1176,7 +1176,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-execution"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1194,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-grpc"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "phixum-model",
@@ -1204,7 +1204,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-indicators"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "phixum-core",
  "serde",
@@ -1213,7 +1213,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-ml"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "phixum-model",
@@ -1224,7 +1224,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-model"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "ordered-float",
@@ -1236,7 +1236,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-network"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1252,7 +1252,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-node"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1275,7 +1275,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-persistence"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "phixum-model",
@@ -1287,7 +1287,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-portfolio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "phixum-core",
  "phixum-model",
@@ -1297,18 +1297,19 @@ dependencies = [
 
 [[package]]
 name = "phixum-pricing"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "implied-vol",
  "libm",
  "phixum-model",
  "proptest",
  "serde",
+ "thiserror",
 ]
 
 [[package]]
 name = "phixum-research"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1325,7 +1326,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-risk"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "arc-swap",
  "phixum-model",
@@ -1337,7 +1338,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-strategy"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1353,7 +1354,7 @@ dependencies = [
 
 [[package]]
 name = "phixum-trading"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "phixum-common",

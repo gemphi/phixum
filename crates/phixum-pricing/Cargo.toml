@@ -6,6 +6,7 @@ edition.workspace = true
 [dependencies]
 phixum-model = { path = "../phixum-model" }
 serde = { workspace = true }
+thiserror = { workspace = true }
 libm = "0.2"
 implied-vol = "0.2"
 
