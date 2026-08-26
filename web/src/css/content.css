@@ -1,12 +1,12 @@
 /**
- * Content area: main wrapper, doc container, breadcrumbs, markdown.
+ * Content area: main wrapper, doc container, breadcrumbs, markdown typography.
  */
 
 .main-wrapper {
   background: transparent;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   width: 100%;
 }
 
@@ -18,13 +18,13 @@
 
 [class*="docMainContainer"],
 .docMainContainer {
-  background: linear-gradient(180deg, var(--phx-surface-3) 0%, transparent 100%);
+  background: var(--phx-gradient-card);
   border: 1px solid var(--phx-border);
-  border-radius: 24px;
+  border-radius: var(--phx-radius-xl);
   overflow: hidden;
-  padding: 2.5rem 3rem;
-  margin: 1rem 0 3.5rem 1.5rem;
-  box-shadow: none;
+  padding: 2rem 2.5rem;
+  margin: 1rem 0 3rem 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
@@ -47,54 +47,107 @@ article,
 
 /* Breadcrumbs */
 .breadcrumbs {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .breadcrumbs__item {
-  font-size: 0.825rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 450;
   color: var(--phx-text-dim);
 }
 
 .breadcrumbs__link {
   color: var(--phx-text-dim);
-  transition: color 0.15s ease;
+  border-radius: var(--phx-radius-sm);
+  padding: 2px 6px;
+  transition: all 0.15s ease;
 }
 
 .breadcrumbs__link:hover {
   color: var(--phx-text-primary);
+  background: var(--phx-gradient-accent);
 }
 
 /* Markdown */
 .markdown {
   color: var(--phx-text-secondary);
-  line-height: 1.8;
-  font-size: 1rem;
+  line-height: 1.68;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
 }
 
 .markdown h1 {
-  font-size: 2.4rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--phx-text-primary);
   margin-bottom: 1.25rem;
+  line-height: 1.25;
 }
 
 .markdown h2 {
-  font-size: 1.65rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-size: 1.45rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
   color: var(--phx-text-primary);
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  border: none;
-  border-bottom: none;
-  padding-bottom: 0.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--phx-border-subtle);
+  padding-bottom: 0.4rem;
+  line-height: 1.35;
 }
 
 .markdown h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.18rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
   color: var(--phx-text-primary);
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.4;
+}
+
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--phx-text-primary);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown p,
+.markdown li {
+  font-weight: 400;
+  color: var(--phx-text-secondary);
+  line-height: 1.68;
+}
+
+.markdown strong,
+.markdown b {
+  font-weight: 600;
+  color: var(--phx-text-primary);
+}
+
+.markdown a {
+  color: var(--phx-accent-light);
+  text-decoration: none;
+  font-weight: 450;
+  transition: color 0.15s ease;
+}
+
+.markdown a:hover {
+  color: var(--phx-accent-lighter);
+  text-decoration: underline;
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--phx-accent);
+  background: var(--phx-gradient-card);
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+  border-radius: 0 var(--phx-radius-md) var(--phx-radius-md) 0;
+  color: var(--phx-text-secondary);
 }

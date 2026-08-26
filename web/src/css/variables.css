@@ -1,56 +1,84 @@
 /**
  * PHIXUM Design Tokens
- * All theme colors, fonts, and spacing as CSS custom properties.
+ * Powered by PUI.js Design System & 16 Paragon Brand Invariants.
  */
 
 :root {
   /* Brand */
-  --phx-accent: #38bdf8;
-  --phx-accent-dark: #0ea5e9;
-  --phx-accent-darker: #0284c7;
-  --phx-accent-darkest: #0369a1;
-  --phx-accent-light: #7dd3fc;
-  --phx-accent-lighter: #bae6fd;
+  --phx-accent: #0284c7;
+  --phx-accent-hover: #0369a1;
+  --phx-accent-dark: #075985;
+  --phx-accent-darker: #0c4a6e;
+  --phx-accent-light: #38bdf8;
+  --phx-accent-lighter: #7dd3fc;
   --phx-accent-lightest: #e0f2fe;
 
-  /* Surfaces */
-  --phx-bg: #070a12;
-  --phx-bg-gradient-start: #06080e;
-  --phx-bg-gradient-mid: #090d16;
-  --phx-bg-gradient-end: #06080e;
-  --phx-surface-1: rgba(30, 41, 59, 0.75);
-  --phx-surface-2: rgba(15, 23, 42, 0.9);
-  --phx-surface-3: rgba(22, 32, 54, 0.4);
+  /* Surfaces & Top-to-Bottom Gradients */
+  --phx-bg: #0b0f19;
+  --phx-bg-gradient-start: #0b0f19;
+  --phx-bg-gradient-mid: #0f172a;
+  --phx-bg-gradient-end: #0b0f19;
+
+  --phx-gradient-main: linear-gradient(180deg, #0b0f19 0%, #0f172a 100%);
+  --phx-gradient-main-lr: linear-gradient(to right, #0b0f19 0%, #0f172a 100%);
+  --phx-gradient-card: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+  --phx-gradient-navbar: linear-gradient(180deg, rgba(11, 15, 25, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%);
+  --phx-gradient-sidebar: linear-gradient(to right, rgba(11, 15, 25, 0.95) 0%, rgba(15, 23, 42, 0.9) 100%);
+  --phx-gradient-accent: linear-gradient(to right, rgba(2, 132, 199, 0.15) 0%, rgba(56, 189, 248, 0.08) 100%);
+  --phx-gradient-table-header: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
 
   /* Text */
   --phx-text-primary: #f8fafc;
-  --phx-text-secondary: #e2e8f0;
-  --phx-text-muted: #cbd5e1;
-  --phx-text-dim: #94a3b8;
+  --phx-text-secondary: #cbd5e1;
+  --phx-text-muted: #94a3b8;
+  --phx-text-dim: #64748b;
 
   /* Borders */
   --phx-border: rgba(255, 255, 255, 0.08);
   --phx-border-subtle: rgba(255, 255, 255, 0.04);
-  --phx-border-active: rgba(255, 255, 255, 0.1);
+  --phx-border-active: rgba(2, 132, 199, 0.4);
 
   /* Accents */
-  --phx-purple: #c084fc;
-  --phx-green: #4ade80;
-  --phx-amber: #fbbf24;
-  --phx-indigo: #818cf8;
+  --phx-purple: #a855f7;
+  --phx-green: #10b981;
+  --phx-amber: #f59e0b;
+  --phx-indigo: #6366f1;
 
-  /* Fonts */
-  --phx-font-base: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  --phx-font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
-  --phx-code-font-size: 95%;
+  /* Geometry - Unified Rounding */
+  --phx-radius-xs: 4px;
+  --phx-radius-sm: 6px;
+  --phx-radius-md: 8px;
+  --phx-radius-lg: 10px;
+  --phx-radius-xl: 12px;
+  --phx-radius-2xl: 16px;
+  --phx-radius-full: 9999px;
 
-  /* Docusaurus overrides */
-  --ifm-color-primary: var(--phx-accent);
-  --ifm-color-primary-dark: var(--phx-accent-dark);
-  --ifm-color-primary-darker: var(--phx-accent-darker);
-  --ifm-color-primary-darkest: var(--phx-accent-darkest);
-  --ifm-color-primary-light: var(--phx-accent-light);
-  --ifm-color-primary-lighter: var(--phx-accent-lighter);
+  /* Spacing */
+  --phx-space-1: 4px;
+  --phx-space-2: 8px;
+  --phx-space-3: 12px;
+  --phx-space-4: 16px;
+  --phx-space-5: 24px;
+  --phx-space-6: 32px;
+  --phx-space-8: 48px;
+
+  /* Refined Typography (Crisp & Antialiased) */
+  --phx-font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+  --phx-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  --phx-code-font-size: 92%;
+
+  --phx-font-weight-normal: 400;
+  --phx-font-weight-medium: 500;
+  --phx-font-weight-semibold: 550;
+  --phx-font-weight-bold: 600;
+
+  /* Docusaurus Overrides */
+  --ifm-color-primary: var(--phx-accent-light);
+  --ifm-color-primary-dark: var(--phx-accent);
+  --ifm-color-primary-darker: var(--phx-accent-hover);
+  --ifm-color-primary-darkest: var(--phx-accent-dark);
+  --ifm-color-primary-light: var(--phx-accent-lighter);
+  --ifm-color-primary-lighter: var(--phx-accent-lightest);
   --ifm-color-primary-lightest: var(--phx-accent-lightest);
   --ifm-code-font-size: var(--phx-code-font-size);
   --ifm-background-color: var(--phx-bg);
@@ -58,14 +86,20 @@
   --ifm-footer-background-color: var(--phx-bg);
   --ifm-font-family-base: var(--phx-font-base);
   --ifm-font-family-monospace: var(--phx-font-mono);
-  --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.1);
+  --ifm-heading-font-family: var(--phx-font-base);
+  --ifm-heading-font-weight: 550;
+  --ifm-font-weight-base: 400;
+  --ifm-button-border-radius: var(--phx-radius-md);
+  --ifm-card-border-radius: var(--phx-radius-xl);
+  --ifm-line-height-base: 1.65;
+  --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.12);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: var(--phx-accent);
-  --ifm-color-primary-dark: var(--phx-accent-dark);
-  --ifm-color-primary-darker: var(--phx-accent-darker);
-  --ifm-color-primary-darkest: var(--phx-accent-darkest);
+  --ifm-color-primary: var(--phx-accent-light);
+  --ifm-color-primary-dark: var(--phx-accent);
+  --ifm-color-primary-darker: var(--phx-accent-hover);
+  --ifm-color-primary-darkest: var(--phx-accent-dark);
   --ifm-background-color: var(--phx-bg);
   --ifm-navbar-background-color: transparent;
   --ifm-footer-background-color: var(--phx-bg);

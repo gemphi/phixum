@@ -1,24 +1,25 @@
 /**
- * Base styles: scrollbar, body background, global resets.
+ * Base styles: scrollbar, body background, font smoothing, global resets.
  */
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-  background: transparent;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--phx-bg);
+  border-radius: var(--phx-radius-full);
 }
 
 ::-webkit-scrollbar-thumb {
   background: rgba(56, 189, 248, 0.25);
-  border-radius: 9999px;
+  border-radius: var(--phx-radius-full);
+  transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.45);
 }
 
 * {
@@ -26,7 +27,7 @@
   scrollbar-color: rgba(56, 189, 248, 0.25) var(--phx-bg);
 }
 
-/* Hide sidebar scrollbar */
+/* Hide sidebar scrollbars */
 .theme-doc-sidebar-container,
 .theme-doc-sidebar-menu,
 [class*="sidebar"],
@@ -46,11 +47,25 @@
 }
 
 html, body {
-  background: linear-gradient(180deg, var(--phx-bg-gradient-start) 0%, var(--phx-bg-gradient-mid) 50%, var(--phx-bg-gradient-end) 100%);
-  background-repeat: no-repeat;
+  background: var(--phx-gradient-main);
   background-attachment: fixed;
-  background-size: 100% 100%;
   color: var(--phx-text-primary);
   min-height: 100vh;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-family: var(--phx-font-base);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Uniform button geometry across all surfaces */
+button,
+.button,
+a.button,
+[class*="button"] {
+  border-radius: var(--phx-radius-md) !important;
+  font-weight: 500 !important;
+  font-family: var(--phx-font-base);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
 }
