@@ -10,47 +10,37 @@ title: Architecture Overview
 
 ---
 
-## 1. 16-Layer NautilusTrader Architecture Pyramid
+## 1. 16-Layer NautilusTrader Architecture (4 Modular Tiers)
 
-The system is organized into **16 distinct layers**, mapped directly to our **16 institutional quantitative trading roles**:
+The system is organized into **4 modular tiers** encompassing **16 distinct layers**, mapped directly to our **16 institutional quantitative trading roles**:
 
 ```text
-                    ┌───────────┐
-                    │  Layer 16 │  Application & CLI ◄── [16. Node Orchestrator]
-                    └─────┬─────┘
-                          ▼
-              ┌────────────────────┐
-              │     Layer 15       │  Strategies ◄── [01. Market Maker]
-              └─────────┬──────────┘
-                        ▼
-         ┌──────────────────────────────────┐
-         │            Layer 14              │  Execution ◄── [04. Algo Trader]
-         └──────────────────┬───────────────┘
-                            ▼
-    ┌──────────────────────────────────────────────────┐
-    │                     Layer 13                     │  Risk ◄── [05. Risk Officer]
-    │                     Layer 12                     │  Pricing ◄── [02. Vol Arbitrageur]
-    │                     Layer 11                     │  ML ◄── [06. Quant Researcher]
-    └──────────────────────┬───────────────────────────┘
-                           ▼
-    ┌──────────────────────────────────────────────────┐
-    │                     Layer 10                     │  Portfolio ◄── [07. Portfolio Manager]
-    │                     Layer 09                     │  Analytics ◄── [03. Delta Hedger]
-    │                     Layer 08                     │  Backtest ◄── [11. Structurer]
-    │                     Layer 07                     │  Indicators ◄── [13. Cross-Venue Arb]
-    └──────────────────────┬───────────────────────────┘
-                           ▼
-    ┌──────────────────────────────────────────────────┐
-    │                     Layer 06                     │  Adapters ◄── [09. Connectivity]
-    │                     Layer 05                     │  Network ◄── [08. Latency Engineer]
-    │                     Layer 04                     │  Market Data ◄── [12. Data Engineer]
-    │                     Layer 03                     │  Persistence ◄── [10. Clearing]
-    │                     Layer 02                     │  Event Bus ◄── [15. Systems Architect]
-    └──────────────────────┬───────────────────────────┘
-                           ▼
-         ┌──────────────────────────────────┐
-         │            Layer 01              │  Core Model ◄── [14. Compliance]
-         └──────────────────────────────────┘
+                          ┌───────────────────────────┐
+                          │ Tier 4: App & Strategy    │
+                          │ Layers 16 · 15 · 14       │
+                          │ Node · Strategy · Exec    │
+                          └─────────────┬─────────────┘
+                                        │
+                                        ▼
+                  ┌───────────────────────────────────────────┐
+                  │ Tier 3: Quantitative Pricing & Risk       │
+                  │ Layers 13 · 12 · 11                       │
+                  │ Risk Gateway · Vol Surface · ML Autodiff  │
+                  └─────────────────────┬─────────────────────┘
+                                        │
+                                        ▼
+          ┌───────────────────────────────────────────────────────────┐
+          │ Tier 2: Portfolio & Analytics                             │
+          │ Layers 10 · 09 · 08 · 07                                  │
+          │ Margin · Delta Hedging · Backtesting · Indicator Signals  │
+          └─────────────────────────────┬─────────────────────────────┘
+                                        │
+                                        ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │ Tier 1: Infrastructure & Ingestion                                        │
+  │ Layers 06 · 05 · 04 · 03 · 02 · 01                                        │
+  │ Adapters · Network · Market Data · Persistence · Event Bus · Domain Model │
+  └───────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---

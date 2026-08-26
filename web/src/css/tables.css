@@ -1,5 +1,5 @@
 /**
- * Tables: clean industrial style with top-to-bottom transparent gradient and crisp borders.
+ * Tables: pure token-driven styling for 100% theme purity across light and dark modes.
  */
 
 .markdown table,
@@ -10,12 +10,12 @@ table {
   max-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  margin: 1.75rem 0;
-  border-radius: 12px;
+  margin: var(--phx-space-4) 0;
+  border-radius: var(--phx-radius-lg);
   overflow: hidden;
   border: 1px solid var(--phx-border);
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.75) 0%, transparent 100%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background: var(--phx-gradient-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .markdown thead,
@@ -28,7 +28,7 @@ thead {
 thead tr {
   display: table-row;
   width: 100%;
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, transparent 100%);
+  background: var(--phx-gradient-table-header);
   border-bottom: 1px solid var(--phx-border);
 }
 
@@ -36,11 +36,11 @@ thead tr {
 th {
   display: table-cell;
   color: var(--phx-text-primary);
-  font-weight: 700;
-  font-size: 0.8rem;
+  font-weight: 550;
+  font-size: 0.8125rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.85rem 1.25rem;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--phx-border);
   border-top: none;
   border-left: none;
@@ -65,7 +65,12 @@ tbody tr {
 
 .markdown tbody tr:nth-child(even),
 tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+[data-theme='light'] .markdown tbody tr:nth-child(even),
+[data-theme='light'] tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
 }
 
 .markdown tbody tr:last-child td,
@@ -75,34 +80,33 @@ tbody tr:last-child td {
 
 .markdown tbody tr:hover,
 tbody tr:hover {
-  background: rgba(56, 189, 248, 0.05);
+  background: var(--phx-gradient-accent);
 }
 
 .markdown td,
 td {
   display: table-cell;
-  padding: 0.85rem 1.25rem;
+  padding: 0.75rem 1rem;
   color: var(--phx-text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   border-bottom: 1px solid var(--phx-border-subtle);
   border-top: none;
   border-left: none;
   border-right: none;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .markdown td code,
 td code {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, transparent 100%);
-  color: var(--phx-accent);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 6px;
-  padding: 0.15rem 0.45rem;
+  background: var(--phx-gradient-accent);
+  color: var(--phx-accent-light);
+  border: 1px solid var(--phx-border);
+  border-radius: var(--phx-radius-xs);
+  padding: 0.15rem 0.4rem;
   font-size: 0.85em;
 }
 
-/* Numeric / Metric column alignment */
-.markdown td:has(> .metric-badge),
-.markdown td:last-child:not(:first-child) {
-  font-feature-settings: 'tnum';
+[data-theme='light'] .markdown td code,
+[data-theme='light'] td code {
+  color: var(--phx-accent);
 }
