@@ -1,6 +1,6 @@
 ﻿# phixum Architecture
 
-**Document Purpose**: This document provides a comprehensive overview of the phixum trading engine architecture, including crate dependency graph, data flow diagrams, concurrency model, and key design decisions with rationale.
+**Document Purpose**: This document provides a comprehensive overview of the phixum trading engine architecture, architected on the [NautilusTrader](https://nautilustrader.io) event-driven paradigm. Includes crate dependency graph, data flow diagrams, concurrency model, and key design decisions.
 
 ## Table of Contents
 
@@ -15,38 +15,48 @@
 
 ## Crate Dependency Graph
 
-```
-                         ┌─────────────────┐
-                         │  phixum-node    │  (Binary entry point)
-                         └────────┬────────┘
-                                  │
-        ┌─────────────────────────┼─────────────────────────┐
-        │                         │                         │
-        ▼                         ▼                         ▼
-┌───────────────┐      ┌──────────────────┐     ┌──────────────────┐
-│phixum-strategy│      │phixum-execution  │     │phixum-deribit    │
-│               │      │                  │     │                  │
-│ QuoteEngine   │      │ OrderManager     │     │ ExchangeAdapter  │
-│ ChainManager  │      │ MatchingEngine   │     │ WS/HTTP Client   │
-│ Block-STM     │      └────────┬─────────┘     └────────┬─────────┘
-└───────┬───────┘               │                        │
-        │                       │                        │
-   ┌────┴────┐                  │                 ┌──────┴──────┐
-   │         │                  │                 │             │
-   ▼         ▼                  ▼                 ▼             ▼
-┌──────┐ ┌──────┐      ┌─────────────┐  ┌──────────────┐ ┌────────────┐
-│model │ │risk  │      │   model     │  │    model     │ │  network   │
-│      │ │      │      │             │  │              │ │            │
-└──────┘ └──────┘      └─────────────┘  └──────────────┘ └────────────┘
-   │         │               │                 │              │
-   └─────────┴───────────────┴─────────────────┴────────────┘
-                             │
-                      ┌──────┴──────┐
-                      │ phixum-model │  (Shared vocabulary)
-                      │             │
-                      │ No internal │
-                      │ dependencies│
-                      └─────────────┘
+```text
+                    ┌─────────────────┐
+                    │  phixum-node    │  (Binary entry point)
+                    └────────┬────────┘
+                             ▼
+        ┌────────────────────────────────────────────────┐
+        │              phixum-strategy                   │
+        │         (QuoteEngine, ChainManager)            │
+        └───────────────────┬────────────────────────────┘
+                            ▼
+  ┌──────────────────────────────────────────────────────────┐
+  │                 phixum-execution                         │
+  │            (OrderManager, MatchingEngine)                │
+  └─────────────────────────┬────────────────────────────────┘
+                            ▼
+┌──────────────────────────────────────────────────────────────┐
+│                    phixum-pricing                            │
+│           (BlackScholes, VolSurface, Greeks)                │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-risk                               │
+│            (RiskGateway, CollateralPool)                    │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-portfolio                          │
+│              (Portfolio, MarginEngine)                      │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-adapters                           │
+│        (Deribit, OKX, Binance, Coinbase, etc.)              │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-network                            │
+│          (EventBus, PriorityQueue, RingBuffer)              │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-data                               │
+│           (OrderBook, DepthAggregator)                      │
+├──────────────────────────────────────────────────────────────┤
+│                    phixum-persistence                        │
+│              (WAL, StateSnapshotter)                        │
+└─────────────────────────────┬────────────────────────────────┘
+                              ▼
+         ┌──────────────────────────────────────┐
+         │           phixum-model               │  (Shared vocabulary)
+         │         No internal dependencies     │
+         └──────────────────────────────────────┘
 ```
 
 ### Dependency Rules

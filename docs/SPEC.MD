@@ -1,6 +1,6 @@
 ﻿# Technical Specification & System Blueprint (`SPEC.MD`)
 
-Provides mathematical derivations, Diem architectural lineage, GPU acceleration pathways, empirical benchmark verification, and runtime task topology for the PHIXUM options market-making platform.
+Provides mathematical derivations, Diem architectural lineage, GPU acceleration pathways, empirical benchmark verification, and runtime task topology for the PHIXUM options market-making platform, architected on the [NautilusTrader](https://nautilustrader.io) event-driven paradigm.
 
 ---
 

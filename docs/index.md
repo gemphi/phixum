@@ -1,42 +1,48 @@
 ﻿# PHIXUM Documentation Hub
 
-Welcome to the comprehensive technical documentation for **PHIXUM** — the ultra-low-latency cryptocurrency options market-making, derivatives execution, and high-frequency backtesting engine written in Rust.
+Welcome to the comprehensive technical documentation for **PHIXUM** — the ultra-low-latency cryptocurrency options market-making, derivatives execution, and high-frequency backtesting engine written in Rust, architected on the [NautilusTrader](https://nautilustrader.io) event-driven paradigm.
 
 ---
 
 ## 1. System Architecture Map
 
-```
-       +-------------------------------------------------------+
-       |                  PHIXUM Unified Engine                |
-       +-------------------------------------------------------+
-                                  │
-         +------------------------+------------------------+
-         |                        |                        |
-         ▼                        ▼                        ▼
-  +--------------+         +--------------+         +--------------+
-  | Market Data  |         | Pricing & Vol|         | Risk Gateway |
-  | • L2/L3 Book |         | • BS <100ns  |         | • Move Model |
-  | • Aggregator |         | • Halley IV  |         | • Pre-Trade  |
-  | • WebSocket  |         | • Vol Surface|         | • Greeks Cap |
-  +--------------+         +--------------+         +--------------+
-         │                        │                        │
-         +------------------------+------------------------+
-                                  │
-                                  ▼
-       +-------------------------------------------------------+
-       |             Multi-Venue Execution & Slicing           |
-       |  • Binance, Bybit, OKX, Hyperliquid, Coinbase,        |
-       |    Kraken, BitMEX, Interactive Brokers, Polymarket    |
-       |  • TWAP, VWAP, Iceberg Algorithmic Slicers            |
-       +-------------------------------------------------------+
-                                  │
-                                  ▼
-       +-------------------------------------------------------+
-       |               3-Phase Write-Ahead Log (WAL)           |
-       |  • Zero-Copy Binary Ring Buffer                       |
-       |  • Strict Monotonic Invariant State Recovery          |
-       +-------------------------------------------------------+
+```text
+                    ┌─────────┐
+                    │ Layer 16│  Application & CLI
+                    └────┬────┘
+                         ▼
+              ┌────────────────────┐
+              │      Layer 15      │  Quantitative Strategies
+              └─────────┬──────────┘
+                        ▼
+         ┌──────────────────────────────────┐
+         │            Layer 14              │  Execution & Algo Orders
+         └──────────────────┬───────────────┘
+                            ▼
+    ┌──────────────────────────────────────────────────┐
+    │                     Layer 13                     │  Risk & Collateral
+    │                     Layer 12                     │  Pricing & Vol Surface
+    │                     Layer 11                     │  ML & Calibration
+    └──────────────────────┬───────────────────────────┘
+                           ▼
+    ┌──────────────────────────────────────────────────┐
+    │                     Layer 10                     │  Portfolio & Margin
+    │                     Layer 09                     │  Risk Analytics
+    │                     Layer 08                     │  Backtesting
+    │                     Layer 07                     │  Indicators & Signals
+    └──────────────────────┬───────────────────────────┘
+                           ▼
+    ┌──────────────────────────────────────────────────┐
+    │                     Layer 06                     │  Exchange Adapters
+    │                     Layer 05                     │  Network Transport
+    │                     Layer 04                     │  Market Data & Order Book
+    │                     Layer 03                     │  Persistence & WAL
+    │                     Layer 02                     │  Event Bus & Ring Buffers
+    └──────────────────────┬───────────────────────────┘
+                           ▼
+         ┌──────────────────────────────────┐
+         │            Layer 01              │  Core Domain Model
+         └──────────────────────────────────┘
 ```
 
 ---
