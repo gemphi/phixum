@@ -1,31 +1,31 @@
-# Keyrock Rust Lead Career Path (`JOB.md`)
+# Execution & Order Management Architecture (`JOB.md`)
 
-Maps the specific engineering targets, responsibilities, and daily routines of the **Technical Lead: Rust** within the `phixum-execution` codebase.
+Maps the specific execution targets, invariants, and responsibilities of **Role 04: Execution Algo Trader** within the `phixum-execution` crate.
 
 ---
 
 ## 1. Targeted Role Invariants
 
-* **Technical Lead: Rust (Platform Node)**:
-  * *Codebase Ownership*: `@/crates/phixum-execution` and multi-threaded matching engine performance.
-  * *Mastery Proofs*: Cache-friendly data structures (inline SmallVec), $O(1)$ order index lookups, and clean async multitasking patterns.
+* **Role 04: Execution Algo Trader**:
+  * *Codebase Ownership*: `phixum-execution` and associated order matching engines.
+  * *Mastery Proofs*: In-memory matching engines (`MatchingEngine`), deterministic order lifecycle state machines, and microsecond order routing.
 
 ---
 
 ## 2. Daily Engineering Routine (Dailies)
 
-```
-08:00 (Latency Histograms Review) ➔ 13:00 (Matching Engine Memory Manicure) ➔ 16:00 (High-Concurrency Load Testing)
+```text
+09:15 (Slippage Audit) ──► 13:00 (Matching Engine Benchmark) ──► 17:00 (Fill Latency Profile)
 ```
 
-* **08:00 - Latency Review**: Inspect Prometheus histograms of order-routing latency to locate queue bottlenecks.
-* **13:00 - Memory & Cache Tuning**: Profile CPU cache-miss rates during high-velocity matching cycles, adjusting `SmallVec` sizing to keep data stack-allocated.
-* **16:00 - Concurrency Auditing**: Perform stress-testing on concurrent order placements under extreme sandbox workloads (15k/sec) to verify safety.
+* **09:15 - Fill Quality & Slippage Audit**: Analyze execution benchmark metrics against arrival price benchmarks.
+* **13:00 - Matching Engine Benchmark**: Run synthetic load tests to ensure deterministic order state transitions under peak load.
+* **17:00 - Latency Profiling**: Optimize lock-free order queues and message dispatch pipelines.
 
 ---
 
 ## 3. Core Crate Implementation Tasks
 
-* **Stack-Allocated Matching**: Structure the local order book utilizing pre-allocated arrays and avoid heap-allocated vectors inside matching loops.
-* **Thread Safety**: Ensure all shared states inside the `OrderManager` use strict, infallible locks and have no asynchronous deadlock paths.
-* **API Uniformity**: Guarantee that simulated execution clients and exchange connectors implement identical interfaces, facilitating seamless strategy promotions.
+* **Deterministic Matching**: Implement in-memory order book matching supporting limit, market, and IOC order types.
+* **Lifecycle State Machine**: Manage strict typestate transitions (`Submitted`, `PartiallyFilled`, `Filled`, `Cancelled`, `Rejected`).
+* **Microsecond Routing**: Minimize serialization and thread-hopping overhead on order execution paths.

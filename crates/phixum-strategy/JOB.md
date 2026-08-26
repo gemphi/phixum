@@ -1,31 +1,31 @@
-# Keyrock Options Lead Career Path (`JOB.md`)
+# Quantitative Strategy & Market Making Architecture (`JOB.md`)
 
-Maps the specific quantitative engineering targets, responsibilities, and daily routines of the **Engineering Lead: Options** within the `phixum-strategy` codebase.
+Maps the specific algorithmic targets, invariants, and responsibilities of **Role 01: Options Market Maker** and **Role 03: Delta-Neutral Hedger** within the `phixum-strategy` crate.
 
 ---
 
 ## 1. Targeted Role Invariants
 
-* **Engineering Lead: Options (Quantitative Node)**:
-  * *Codebase Ownership*: `@/crates/phixum-strategy` and automated option quoting algorithms.
-  * *Mastery Proofs*: Parallel portfolio Greeks reduction (Rayon), local vol surface interpolation, and delta hedging algorithms.
+* **Role 01: Options Market Maker & Role 03: Delta-Neutral Hedger**:
+  * *Codebase Ownership*: `phixum-strategy` and associated execution loops.
+  * *Mastery Proofs*: Real-time two-sided quote generators (`QuoteEngine`), dynamic inventory skew handlers, and parallel Block-STM Greeks aggregators.
 
 ---
 
 ## 2. Daily Engineering Routine (Dailies)
 
-```
-09:00 (Smile Audit) ➔ 11:00 (Rayon Reduction Optimization) ➔ 14:00 (Delta Neutral Hedging Loops)
+```text
+08:30 (Spread Audit) ──► 10:30 (Inventory Skew Calibration) ──► 15:30 (Delta Rebalance Band Tuning)
 ```
 
-* **09:00 - Quoting Spread Analysis**: Review live market maker fill ratios and adjust volatility surface interpolation parameters.
-* **11:00 - Rayon Pool Tuning**: Profile Rayon worker threads under high-volume spikes, tuning CPU core task allocations.
-* **14:00 - Hedge Loop Auditing**: Review automated delta-hedging logs to ensure underlying trades maintain portfolio risk parameters within limits.
+* **08:30 - Spread & Liquidity Audit**: Verify bid/ask spread widths across active option strikes relative to volatility surface movements.
+* **10:30 - Inventory Skew Calibration**: Adjust inventory aversion parameter $\gamma$ to incentivize rebalancing order flow.
+* **15:30 - Delta Band Tuning**: Calibrate underlying hedging bands $\pm \delta_{\text{threshold}}$ to balance hedging variance against taker fee slippage.
 
 ---
 
 ## 3. Core Crate Implementation Tasks
 
-* **Parallel Greeks Aggregation**: Maintain the parallel Rayon reduction pipeline, keeping total portfolio risk evaluations under 10ms.
-* **Lock-Free State Loading**: Ensure that all state reads within the quoting loops load atomic state snapshots using `ArcSwap` pointers.
-* **Modular Code Sizing**: Structure strategy files into small, cohesive, and easily-testable modules, keeping files under the 200-line guideline.
+* **Two-Sided Quoting**: Implement analytical quote generation incorporating theoretical pricing and inventory skew penalties.
+* **Asymptotic Delta Hedging**: Dispatches automated spot / perps rebalancing when portfolio net delta breaches configurable bands.
+* **Block-STM Multi-Threading**: Parallelizes option portfolio valuation across Rayon worker threads.

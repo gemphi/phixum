@@ -1,31 +1,31 @@
-# Keyrock Rust Lead Career Path (`JOB.md`)
+# Exchange Connectivity & Protocol Architecture (`JOB.md`)
 
-Maps the specific engineering targets, responsibilities, and daily routines of the **Technical Lead: Rust** within the `phixum-deribit` codebase.
+Maps the specific network protocol targets, invariants, and responsibilities of **Role 09: Exchange Connectivity Specialist** within the `phixum-deribit` crate.
 
 ---
 
 ## 1. Targeted Role Invariants
 
-* **Technical Lead: Rust (Platform Node)**:
-  * *Codebase Ownership*: `@/crates/phixum-deribit` and low-overhead network integrations.
-  * *Mastery Proofs*: High-performance asynchronous socket clients, non-blocking lock scopes, and zero-allocation JSON-RPC parsing.
+* **Role 09: Exchange Connectivity Specialist**:
+  * *Codebase Ownership*: `phixum-deribit` and associated venue gateway clients.
+  * *Mastery Proofs*: Non-blocking asynchronous Deribit HTTP/WebSocket clients (`DeribitHttpClient`), JSON-RPC schema parsers, and automated session managers.
 
 ---
 
 ## 2. Daily Engineering Routine (Dailies)
 
-```
-08:00 (Connection Auditing) ➔ 13:00 (JSON-RPC Parser Optimisation) ➔ 16:00 (High-Throughput Load Tests)
+```text
+08:15 (Heartbeat Audit) ──► 11:30 (Rate-Limit Headroom Review) ──► 16:00 (WebSocket Resiliency Test)
 ```
 
-* **08:00 - Socket Health Review**: Audit WebSocket connection logs, looking for unexpected TCP disconnects, TLS session handshake timeouts, or heartbeat latency spikes.
-* **13:00 - Parsing & Memory Manicure**: Optimize JSON decoding performance. Ensure raw payloads deserialize directly into pre-allocated memory pools.
-* **16:00 - Core Pinning Verification**: Profile Thread Core 0 utilization, ensuring no heavy CPU calculations are scheduled onto the market-data ingestion thread.
+* **08:15 - Gateway Heartbeat Audit**: Monitor WebSocket latency and packet drop rates across live exchange feeds.
+* **11:30 - Rate-Limit Budgeting**: Verify token-bucket rate limiter parameters against venue API constraints.
+* **16:00 - Reconnection Simulation**: Run chaos tests simulating network drops and verifying automatic re-subscription.
 
 ---
 
 ## 3. Core Crate Implementation Tasks
 
-* **Non-Blocking Lock Scopes**: Maintain strict, scoped lock guards for access tokens to prevent holding mutexes across `.await` boundaries.
-* **Network Resilience**: Implement exponential backoff retry policies and automatic re-subscriptions to handle network disconnects.
-* **Performance Tuning**: Keep parsing and SPSC dispatch latencies under 5 microseconds, ensuring raw packets are converted to system events immediately.
+* **Non-Blocking Protocol Driver**: Implement robust REST and WebSocket drivers with connection pooling.
+* **Schema Normalization**: Translate raw exchange messages into standardized `OrderRequest` and `FillEvent` types.
+* **Resilient Reconnection**: Implement exponential backoff reconnection with state resynchronization.

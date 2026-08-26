@@ -1,31 +1,31 @@
-# Keyrock Options Head Career Path (`JOB.md`)
+# Risk Management & Collateral Architecture (`JOB.md`)
 
-Maps the specific engineering targets, responsibilities, and daily routines of the **Head of Engineering: Options** within the `phixum-risk` codebase.
+Maps the specific risk targets, mathematical invariants, and responsibilities of **Role 05: Chief Risk Officer** within the `phixum-risk` crate.
 
 ---
 
 ## 1. Targeted Role Invariants
 
-* **Head of Engineering: Options (Orchestration Node)**:
-  * *Codebase Ownership*: `@/crates/phixum-risk` and overall platform risk architecture.
-  * *Mastery Proofs*: Compilation safety, non-copyable linear types, pre-trade check cascades, and multi-tenant margin systems.
+* **Role 05: Chief Risk Officer (CRO)**:
+  * *Codebase Ownership*: `phixum-risk` and associated pre-trade policy interceptors.
+  * *Mastery Proofs*: Move-inspired linear collateral typestates (`CollateralResource`), pre-trade risk gateways (`RiskGateway`), and multi-tier position limit trackers.
 
 ---
 
 ## 2. Daily Engineering Routine (Dailies)
 
-```
-10:00 (IaC & EKS Audit) ➔ 12:00 (Model Registry Review) ➔ 15:00 (Gateway Limits Calibration)
+```text
+08:00 (Collateral Audit) ──► 12:00 (VaR & Margin Buffer Verification) ──► 16:30 (Stress Test Simulation)
 ```
 
-* **10:00 - Infrastructure & Scalability**: Verify Terraform IAM boundaries, EKS container replication limits, and RDS database failover configurations.
-* **12:00 - Risk Model Validation**: Audit promotion parameters in the Model Registry, checking that newly promoted spread models respect strict risk gateway boundaries.
-* **15:00 - Limit Calibration**: Review real-time risk logs and calibrate position limits (max Delta/Vega) based on changing market conditions.
+* **08:00 - Collateral Solvency Audit**: Verify linear collateral pool invariants across all active accounts.
+* **12:00 - Pre-Trade Gate Latency Audit**: Ensure pre-trade risk validation executes under $5\mu\text{s}$.
+* **16:30 - Extreme Tail-Risk Simulation**: Run Monte Carlo stress tests against extreme market volatility scenarios.
 
 ---
 
 ## 3. Core Crate Implementation Tasks
 
-* **Linear Assets Enforcements**: Enforce strict linear, compile-time move semantics on collateral resources to prevent asset duplication or loss.
-* **Infallible Locks Audit**: Guarantee that all shared state locks use `InfallibleMutex` or `InfallibleRwLock` and contain no `.await` boundaries within their active guard scopes.
-* **Performance Optimisation**: Ensure pre-trade risk evaluations take less than 1 microsecond, maintaining microsecond-level order routing.
+* **Linear Collateral Typestates**: Prevent double-spending and leakage of capital assets via Rust affine ownership.
+* **Pre-Trade Interception**: Evaluate order size, max notional, and margin requirements before gateway dispatch.
+* **Emergency Circuit Breakers**: Implement instant multi-order cancellation triggers on volatility spikes.
