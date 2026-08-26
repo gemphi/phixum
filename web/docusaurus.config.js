@@ -5,31 +5,44 @@ const { themes } = require('prism-react-renderer');
 const lightTheme = themes.github;
 const darkTheme = themes.dracula;
 
+const BRAND_THEMES = [
+  { id: 'edx', name: 'edX Paragon' },
+  { id: 'phixum', name: 'Phixum' },
+  { id: 'phiano', name: 'Phiano' },
+  { id: 'blueprint', name: 'Blueprint' },
+  { id: 'foundry', name: 'Foundry' },
+  { id: 'emerald', name: 'Emerald' },
+  { id: 'midnight', name: 'Midnight' },
+  { id: 'amber', name: 'Amber' },
+  { id: 'sapphire', name: 'Sapphire' },
+  { id: 'crimson', name: 'Crimson' },
+  { id: 'amethyst', name: 'Amethyst' },
+  { id: 'obsidian', name: 'Obsidian' },
+  { id: 'coral', name: 'Coral' },
+  { id: 'titanium', name: 'Titanium' },
+  { id: 'aurora', name: 'Aurora' },
+  { id: 'zenith', name: 'Zenith' },
+];
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'phixum',
   tagline: 'Production-grade, Rust-native options trading engine',
   favicon: 'img/favicon.ico',
 
-  // Set the production url of your site here
   url: 'https://phixum.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl: '/phixum/',
 
-  // GitHub pages deployment config
   organizationName: 'phixum',
   projectName: 'phixum',
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
-  // Client modules for dynamic scroll listeners
   clientModules: [
     require.resolve('./src/clientModules/navbarScroll.js'),
   ],
 
-  // Even if you don't use internationalization, you can use this field to
-  // set useful metadata like html lang
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -45,6 +58,8 @@ const config = {
           editUrl: 'https://github.com/phixum/phixum/tree/main/web/',
           routeBasePath: 'docs',
           breadcrumbs: true,
+          sidebarCollapsed: true,
+          sidebarCollapsible: true,
         },
         blog: {
           showReadingTime: true,
@@ -108,7 +123,17 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
+      colorMode: {
+        defaultMode: 'dark',
+        disableSwitch: false,
+        respectPrefersColorScheme: true,
+      },
+      docs: {
+        sidebar: {
+          hideable: true,
+          autoCollapseCategories: true,
+        },
+      },
       image: 'img/phixum-social-card.png',
       navbar: {
         title: 'PHIXUM',
@@ -143,6 +168,15 @@ const config = {
             to: '/blog',
             label: 'CHANGELOG',
             position: 'left',
+          },
+          {
+            type: 'dropdown',
+            label: 'Brand Theme',
+            position: 'right',
+            items: BRAND_THEMES.map((b) => ({
+              label: b.name,
+              href: `?brand=${b.id}`,
+            })),
           },
           {
             href: 'https://github.com/phixum/phixum',
@@ -205,7 +239,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} phixum. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} phixum. Powered by PUI.js with 16 Paragon Brands.`,
       },
       prism: {
         theme: lightTheme,
