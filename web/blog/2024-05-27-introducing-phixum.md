@@ -1,6 +1,9 @@
 ---
 slug: introducing-phixum
 title: Introducing phixum - A Rust-Native Options Trading Engine
+date: 2024-05-27
+author: phixum
+category: Announcements
 authors: [phixum]
 tags: [announcement, rust, trading]
 ---
